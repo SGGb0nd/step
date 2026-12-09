@@ -39,7 +39,7 @@ templates_path = ['_templates']
 autoapi_dirs = ['../step']
 autoapi_type = "python"
 autoapi_template_dir = "_templates/autoapi"
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "*_script.rst"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "*_script.rst", "notebooks/README.md"]
 autoapi_options = [
     "members",
     "undoc-members",
@@ -49,6 +49,7 @@ autoapi_options = [
 ]
 autoapi_keep_files = True
 autodoc_typehints = "signature"
+nbsphinx_execute = "never"
 copybutton_selector = 'div.nbinput.container div.input_area div[class*=highlight] > pre, div.highlight > pre'
 
 

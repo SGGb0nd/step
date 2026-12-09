@@ -6,22 +6,25 @@
 Welcome to STEP's documentation!
 ================================
 
-.. image:: https://docs.3s540lab.cloud/images/STEP_fig_1a.webp
-   :alt: 
+.. image:: _static/images/STEP_fig_1a.webp
+   :alt: STEP Spatial MicroArchitecture workflow overview
    :align: center
 
 Overview
 --------
-STEP, an acronym for Spatial Transcriptomics Embedding Procedure, 
-is a foundation deep learning/AI architecture for the analysis of spatially resolved transcriptomics (SRT) data, 
-and is also compatible with scRNA-seq data. 
-STEP roots on the precise captures of three major varitions occured in the SRT (and scRNA-seq) data: 
-Transcriptional Variations, Batch Variations and Spatial Variations with the correponding modular designs: 
-Backbone model: a Transformer based model togther with gene module seqeunce mapping; 
-Batch-effect model: A pair of inverse transformations utilizing the batch-embedding conception for the decoupled batch-effect elimination; 
-Spatial model: a GCN-based spatial filter/smoother working on the extracted embedding from the Backbone model, different from the usage of GCN in other methods as a feature extractor. 
-Thus, with the proper combinations of these models, STEP introduces a unified approach to systematically process and analyze single or multiple samples of SRT data, disregarding location relationships between sections (meaning both contiguous and non-contiguous sections), to reveal multi-scale bilogical heterogeneities (cell types and spatial domains) in multi-resolution SRT data. 
-Furthermore, STEP can also conduct integrative analysis on scRNA-seq and SRT data.
+**STEP** (*Spatial Transcriptomics Embedding Procedure*) is a deep learning framework for discovering **Spatially Structured MicroArchitectures (MAs)**, quantifying **per-cell spatial coherence**, and identifying **multi-section spatial domains** across spatially resolved transcriptomics (SRT) platforms.
+
+STEP disentangles three core sources of variation in SRT data—**Transcriptional Variations**, **Batch Variations**, and **Spatial Variations**—through three coordinated modules:
+
+- **Backbone model**: a Transformer-based gene-module encoder learning batch-invariant **cell-intrinsic embeddings** (``X_unsmoothed``).
+- **Batch-effect model**: a pair of inverse batch-embedding transformations for decoupled cross-section and cross-sample batch alignment.
+- **Spatial model**: a GCN-based spatial filter/smoother operating directly on the backbone embedding to produce **spatially aggregated embeddings** (``X_smoothed``).
+
+Comparing each cell's **intrinsic embedding** against its **spatially aggregated embedding** yields a continuous **spatial coherence** score. Low-coherence cells pinpoint local tissue interfaces and heterogeneous cellular niches; constructing local cell-type neighborhood graphs around these focal anchors and clustering them with **Weisfeiler-Lehman (WL) graph kernels** reveals recurring **Spatial MicroArchitectures (MAs)** that generalize across biological replicates, tissue sections, and spatial transcriptomics technologies (Visium HD, Slide-seq V2, MERFISH, STARmap PLUS, Stereo-seq, and Visium).
+
+.. image:: _static/images/STEP_fig_1b.webp
+   :alt: STEP model architecture
+   :align: center
 
 Contents:
 ---------

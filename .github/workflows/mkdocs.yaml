@@ -1,57 +1,78 @@
 name: Deploy Docs
+
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4.1.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
+        uses: actions/checkout@v4
 
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.5.3
+      - name: Check submodule SSH key
+        id: ssh_check
+        env:
+          SUB_MODULE_KEY: ${{ secrets.SUB_MODULE_KEY }}
+        run: |
+          if [ -n "$SUB_MODULE_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup SSH for submodules
+        if: steps.ssh_check.outputs.has_key == 'true'
+        uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SUB_MODULE_KEY }}
 
-      - name: Pull submodules
+      - name: Fallback to HTTPS for submodules when SSH key is absent
+        if: steps.ssh_check.outputs.has_key != 'true'
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+      - name: Pull docs/notebooks submodule
         run: git submodule update --init --recursive docs/notebooks
 
-      - name: Set up Poetry
+      - name: Install system dependencies
         run: |
-          poetry --version
-          if [ $? -ne 0 ]; then
-            echo "Poetry not found, setting up..."
-            python3 -m pip install --upgrade pip
-            python3 -m pip install pipx --user
-            python3 -m pipx ensurepath
-            pipx install poetry
-          fi
-          poetry install --extras docs
+          sudo apt-get update
+          sudo apt-get install -y pandoc
 
-      - name: Build the docs
-        run: |
-          cd docs
-          poetry run make clean && poetry run make html
-
-      - name: Setup SSH
-        uses: webfactory/ssh-agent@v0.5.3
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          ssh-private-key: ${{ secrets.DEPLOY_KEY }}
+          python-version: '3.11'
 
-      - name: Fix SSH issue
+      - name: Install lightweight Sphinx docs dependencies
         run: |
-          rm -rf /tmp/ssh-auth.sock
+          python -m pip install --upgrade pip
+          pip install \
+            sphinx \
+            furo \
+            nbsphinx \
+            myst-parser \
+            sphinx-autoapi \
+            sphinx-copybutton \
+            ipython
 
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Build HTML documentation
+        run: sphinx-build -b html docs docs/_build/html
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          # Uses the built-in GITHUB_TOKEN (enabled by `permissions: contents: write` above).
+          # If branch protection or org policy requires a dedicated SSH deploy key instead,
+          # replace `github_token` with `deploy_key: ${{ secrets.DEPLOY_KEY }}`.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs/_build/html
           keep_files: false
-          target_branch: 'gh-pages'
+          publish_branch: gh-pages
           commit_message: 'Update documentation'

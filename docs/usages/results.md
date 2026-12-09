@@ -1,27 +1,35 @@
 # Results Storage
 
-## Running artifacts
-### Keys of embedding results
-1. The embedding results are stored in `adata.obsm['X_rep']` for the `scModel` and `crossModel` objects.
-2. The embedding results with maunual annotation refinement are stored in `adata.obsm['X_anchord']` for the `scModel` and `crossModel` objects.
-3. The embedding results with spatially smoothed are stored in `adata.obsm['X_smoothed']` for the `stModel` objects.
-4. The embedding results without spatially smoothed are stored in `adata.obsm['X_unsmoothed']` for the `stModel` objects (only when not running on e2e mode).
+## Dual Embedding & Spatial Coherence Outputs
 
-### Keys of spatial domain identification results
-1. The spatial domain identification results are stored in `adata.obs['domain']` for the `stModel` and `crossModel` objects.
-2. The spatial sub-domain identification results are stored in `adata.obs['sub_domain']` for the `stModel` and `crossModel` objects.
+1. **Cell-intrinsic (unsmoothed) embedding**: stored in `adata.obsm['X_unsmoothed']` when running `stModel.run(e2e=False)` (2-stage mode).
+2. **Spatially aggregated (smoothed) embedding**: stored in `adata.obsm['X_smoothed']` for `stModel` and `crossModel`.
+3. **Per-cell spatial coherence**: computed as the cosine similarity between `adata.obsm['X_unsmoothed']` and `adata.obsm['X_smoothed']`, conventionally stored in `adata.obs['cosine']` (matching `MicroArc(coherence_col='cosine')`).
 
-### Keys of deconvolution results
-1. The normalized (sum=1) deconvolution results are stored in `adata.obsm['deconv']` for the `crossModel` objects.
-2. The un-normalized deconvolution results are stored in `adata.obs['deconv_abundance']` for the `crossModel` objects.
+## Spatial MicroArchitecture (`MicroArc`) Outputs
 
-### Keys of batch-corrected and imputed gene expression profiles
-1. The batch-corrected gene expression profiles are stored in `adata.layers['corrected_counts']` for the `scModel` and `crossModel` objects.
-2. The imputed gene expression profiles are stored in `adata.layers['imputed_counts']` for the `scModel` and `crossModel` objects.
+After running `niche.create_graphs(...)` and `niche.compute_kernel_and_cluster(...)` on a `step.models.niche.MicroArc` instance:
 
-## Saving and loading artifacts
-### Saving artifacts
-All the artifacts can be saved by the `save` method of the `scModel`, `stModel`, and `crossModel` objects. The saved artifacts include the `adata` object, the model weights, and the model configurations.
+1. `niche.graphs`: list of local `networkx.Graph` cell-type neighborhood graphs built around low-coherence focal anchors.
+2. `niche.center_indices`: cell/spot indices of the focal anchors corresponding to each graph in `niche.graphs`.
+3. `niche.neighbor_indices`: list of neighbor index sets belonging to each local graph.
+4. `niche.clusters`: assigned MicroArchitecture (MA) cluster IDs for every focal anchor in `niche.center_indices`.
+5. `niche.kernel_matrix`: pairwise Weisfeiler-Lehman (WL) graph-kernel similarity matrix (populated when `save_kernel_matrix=True` or returned by `niche.compute_kernel_matrix()`).
+6. `niche.analyze_patterns(...)`: returns a summary `pandas.DataFrame` containing per-MA graph counts, per-section proportions, and pattern classifications (conserved vs. section/condition-enriched).
 
-### Loading artifacts
-All the artifacts can be loaded by the `load` method of the `scModel`, `stModel`, and `crossModel` objects. The loaded artifacts include the `adata` object, the model weights, and the model configurations.
+## Spatial Domain Identification Outputs
+
+1. Spatial domain assignments are stored in `adata.obs['domain']` for `stModel` and `crossModel`.
+2. Spatial sub-domain assignments are stored in `adata.obs['sub_domain']` for `stModel` and `crossModel`.
+
+## Reference-Guided Deconvolution & Imputation Outputs
+
+1. Normalized (sum-to-1) spot deconvolution proportions are stored in `adata.obsm['deconv']` for `crossModel`.
+2. Unnormalized deconvolution abundances are stored in `adata.obs['deconv_abundance']` for `crossModel`.
+3. Co-embedded representations are stored in `adata.obsm['X_rep']` (and `adata.obsm['X_anchord']` when annotation anchoring is enabled).
+4. Batch-corrected and imputed gene expression profiles are stored in `adata.layers['corrected_counts']` and `adata.layers['imputed_counts']`.
+
+## Saving and Loading Artifacts
+
+- **STEP models (`stModel`, `crossModel`)**: call `.save(dir_path)` to export the `AnnData` object, model weights (`model.pth`), and configuration (`config.json`), and `.load(dir_path)` to restore them.
+- **MicroArchitecture models (`MicroArc`)**: persist focal anchor MA labels back into `metadata` (e.g., `metadata.loc[niche.center_indices, 'ma_cluster'] = niche.clusters`) and reload anytime with `MicroArc.restore_from_metadata(metadata, center_pattern_key='ma_cluster', ...)`.
