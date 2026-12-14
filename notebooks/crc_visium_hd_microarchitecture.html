@@ -1,0 +1,1684 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Prostate Slide-seq V2 microarchitecture analysis" href="prostate_slideseq_v2_microarchitecture.html"><link rel="prev" title="Results Storage" href="../usages/results.html">
+
+    <link rel="shortcut icon" href="../_static/dalle_step_favicon.webp"><!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>Tutorial: CRC Visium HD microarchitecture analysis - STEP documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=77c81d60" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=77c81d60" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">STEP  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">STEP  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../autoapi/index.html">Installation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../autoapi/index.html#usage">Usage</a><input aria-label="Toggle navigation of Usage" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usages/entries.html">Entry Points &amp; Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usages/results.html">Results Storage</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../autoapi/index.html#spatial-microarchitecture-tutorials">Spatial MicroArchitecture Tutorials</a><input aria-label="Toggle navigation of Spatial MicroArchitecture Tutorials" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Tutorial: CRC Visium HD microarchitecture analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prostate_slideseq_v2_microarchitecture.html">Prostate Slide-seq V2 microarchitecture analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="brain_merfish_hypothalamus_microarchitecture.html">Tutorial: Brain MicroArchitecture Discovery, Functional Modules, Sex Rewiring &amp; Cross-Animal Reproducibility (MERFISH Mouse Hypothalamus)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="brain_starmap_plus_microarchitecture.html">Tutorial: Whole-Brain MicroArchitectures, LIANA+ Signaling, Panel-Aware Pathways &amp; Coherence Reprogramming (STARmap PLUS Mouse CNS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="brain_cross_platform_merfish_starmap_microarchitecture.html">Tutorial: Cross-Technology Brain MicroArchitecture Transfer, Specificity Control &amp; Pathway Concordance (MERFISH → STARmap PLUS)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../autoapi/index.html#spatial-domains-representation-tutorials">Spatial Domains &amp; Representation Tutorials</a><input aria-label="Toggle navigation of Spatial Domains &amp; Representation Tutorials" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="crc_visium_hd_representation.html">CRC Visium HD representation with STEP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prostate_slideseq_v2_representation.html">Prostate Slide-seq V2 representation with STEP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DLFPC.html">Spatial domain identification on 10x Visium DLFPC data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MERFISH.html">MERFISH hypothalamus: cell-state and spatial-domain analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="human_colorectal_cancer.html">Visium HD Human Colorectal Cancer (16 um) cell type clustering &amp; spatial domain identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mouse_small_intestine.html">Visium HD mouse small intestine: cell-type clustering and spatial-domain identification at 8 um and 16 um</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Human_Lymph_Node.html">Performing integrative analysis on scRNA-seq data and 10x Visium data of Human Lymph Node with STEP</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../autoapi/index.html#api-reference">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/SGGb0nd/step/blob/main/docs/notebooks/crc_visium_hd_microarchitecture.ipynb?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/SGGb0nd/step/edit/main/docs/notebooks/crc_visium_hd_microarchitecture.ipynb" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <style>
+    .nbinput .prompt,
+    .nboutput .prompt {
+        display: none;
+    }
+</style><section id="Tutorial:-CRC-Visium-HD-microarchitecture-analysis">
+<h1>Tutorial: CRC Visium HD microarchitecture analysis<a class="headerlink" href="#Tutorial:-CRC-Visium-HD-microarchitecture-analysis" title="Link to this heading">¶</a></h1>
+<p>This tutorial starts from the per-spot STEP outputs for the CRC Visium HD samples and identifies recurring microarchitectures (MAs) in the tumor periphery. An MA is represented computationally as a local graph centered on a low-coherence spot; graph nodes carry cell-type labels, and recurring graph organization is identified with a Weisfeiler-Lehman graph kernel followed by spectral clustering.</p>
+<p>The workflow covers five stages:</p>
+<ol class="arabic simple">
+<li><p>Load the filtered STEP metadata and matching expression matrices.</p></li>
+<li><p>Convert image coordinates to physical microns and construct 50-micron local graphs around low-coherence tumor-periphery spots.</p></li>
+<li><p>Cluster recurring graph structures and summarize each MA.</p></li>
+<li><p>Map MA centers back to the three CRC sections.</p></li>
+<li><p>Characterize MA-specific ligand-receptor programs with CellPhoneDB and BH-FDR correction.</p></li>
+</ol>
+<p>Required metadata columns include <code class="docutils literal notranslate"><span class="pre">batch</span></code>, <code class="docutils literal notranslate"><span class="pre">domain</span></code>, <code class="docutils literal notranslate"><span class="pre">cell_type</span></code>, <code class="docutils literal notranslate"><span class="pre">cosine</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, and <code class="docutils literal notranslate"><span class="pre">y</span></code>. Paths below are relative to the analysis repository and should be adjusted if the data are stored elsewhere.</p>
+<section id="1.-Import-analysis-dependencies">
+<h2>1. Import analysis dependencies<a class="headerlink" href="#1.-Import-analysis-dependencies" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MicroArc</span></code> performs center selection, local graph construction, graph-kernel calculation, MA clustering, and graph summaries. LIANA dependencies are imported later because they are only needed for communication analysis.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scanpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">KDTree</span><span class="p">,</span> <span class="n">Delaunay</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpectralClustering</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">grakel</span><span class="w"> </span><span class="kn">import</span> <span class="n">WeisfeilerLehman</span><span class="p">,</span> <span class="n">VertexHistogram</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">patches</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConnectionStyle</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">step.models.niche</span><span class="w"> </span><span class="kn">import</span> <span class="n">MicroArc</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="2.-Load-STEP-outputs-and-expression-data">
+<h2>2. Load STEP outputs and expression data<a class="headerlink" href="#2.-Load-STEP-outputs-and-expression-data" title="Link to this heading">¶</a></h2>
+<p>The metadata table contains the domain, spatial-coherence, coordinate, and cell-type results used to define graph centers and node labels. The raw Visium HD objects are loaded separately because the downstream ligand-receptor analysis requires gene-expression values.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Per-spot STEP annotations retained for the five CRC sections.</span>
+<span class="n">metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'./results/visium-hd/crc5_meta_filtered.csv'</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step.utils.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_visium_hd</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Load one Visium HD section and normalize its spatial-library key."""</span>
+    <span class="n">adata</span> <span class="o">=</span> <span class="n">read_visium_hd</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">obs_names_make_unique</span><span class="p">()</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">var_names_make_unique</span><span class="p">()</span>
+    <span class="n">cur_name</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'spatial'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'spatial'</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'spatial'</span><span class="p">]</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">cur_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">adata</span>
+
+<span class="n">crc_ds</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'cancer_p1'</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'./data/visium-hd-crc/cancer_p1/binned_outputs/square_008um/'</span><span class="p">),</span>
+    <span class="s1">'cancer_p2'</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./data/visium-hd/human-coloretal-cancer/square_008um/"</span><span class="p">),</span>
+    <span class="s1">'cancer_p5'</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'./data/visium-hd-crc/cancer_p5/binned_outputs/square_008um/'</span><span class="p">),</span>
+    <span class="s1">'normal_p3'</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'./data/visium-hd-crc/normal_p3/binned_outputs/square_008um/'</span><span class="p">),</span>
+    <span class="s1">'normal_p5'</span><span class="p">:</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'./data/visium-hd-crc/normal_p5/binned_outputs/square_008um/'</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="c1"># Preserve section identity while concatenating all five expression matrices.</span>
+<span class="n">adatas</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">read_data</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">crc_ds</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">adata</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">adatas</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'batch'</span><span class="p">,</span> <span class="n">uns_merge</span><span class="o">=</span><span class="s1">'unique'</span><span class="p">)</span>
+
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span> <span class="o">+</span> <span class="s1">'-'</span> <span class="o">+</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="c1"># Restrict the expression object to spots retained in the STEP metadata.</span>
+<span class="n">adata</span> <span class="o">=</span> <span class="n">adata</span><span class="p">[</span><span class="n">metadata</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">'cell_type'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s1">'cell_type'</span><span class="p">]</span>
+
+<span class="c1"># LIANA is run on library-size-normalized, log-transformed expression.</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">normalize_total</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">target_sum</span><span class="o">=</span><span class="mf">1e5</span><span class="p">)</span>
+<span class="n">sc</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Attach all analysis columns to AnnData using the shared spot index.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step.utils.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">spatial_plot</span>
+
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">metadata</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata</span>
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span> <span class="o">=</span> <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'category'</span><span class="p">)</span>
+<span class="c1"># spatial_plot(adata[adata.obs['domain'].isin([5, 9])], img_key=None, color='cosine', cmap='RdYlGn', size=1., vmax=1, vmin=0.2, )</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="3.-Build-and-cluster-low-coherence-local-graphs">
+<h2>3. Build and cluster low-coherence local graphs<a class="headerlink" href="#3.-Build-and-cluster-low-coherence-local-graphs" title="Link to this heading">¶</a></h2>
+<p>The source metadata stores image-pixel coordinates. Batch-specific <code class="docutils literal notranslate"><span class="pre">microns_per_pixel</span></code> values from the Visium HD spatial metadata convert those coordinates into physical microns before graph construction. Candidate centers are spots assigned to the CRC tumor-periphery domain in cancer sections, and <code class="docutils literal notranslate"><span class="pre">coherence_threshold=0.8</span></code> selects context-discordant centers. Each center and all spots within 50 microns form one labeled graph. The approximate graph-kernel path groups those graphs into three
+recurring MA classes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert each section from image pixels to physical microns.</span>
+<span class="n">scale_adata</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span>
+    <span class="s1">'./results/visium-hd/cancer_tumor_regions.h5ad'</span><span class="p">,</span>
+    <span class="n">backed</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">microns_per_pixel</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">batch</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s1">'scalefactors'</span><span class="p">][</span><span class="s1">'microns_per_pixel'</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">batch</span><span class="p">,</span> <span class="n">payload</span> <span class="ow">in</span> <span class="n">scale_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'spatial'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">scale_adata</span><span class="o">.</span><span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">metadata_um</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">metadata_um</span><span class="p">[</span><span class="s1">'microns_per_pixel'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">microns_per_pixel</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'microns_per_pixel'</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+        <span class="n">metadata_um</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">metadata_um</span><span class="p">[</span><span class="s1">'microns_per_pixel'</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">(),</span> <span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Missing microns_per_pixel for batches: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">metadata_um</span><span class="p">[</span><span class="s1">'x_pixel'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span>
+<span class="n">metadata_um</span><span class="p">[</span><span class="s1">'y_pixel'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span>
+<span class="n">metadata_um</span><span class="p">[</span><span class="s1">'x'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'x_pixel'</span><span class="p">]</span> <span class="o">*</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'microns_per_pixel'</span><span class="p">]</span>
+<span class="n">metadata_um</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'y_pixel'</span><span class="p">]</span> <span class="o">*</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'microns_per_pixel'</span><span class="p">]</span>
+
+<span class="n">query</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span>
+    <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'domain'</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+    <span class="o">&amp;</span> <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'cancer'</span><span class="p">)</span>
+<span class="p">]</span><span class="o">.</span><span class="n">index</span>
+
+<span class="n">niche</span> <span class="o">=</span> <span class="n">MicroArc</span><span class="p">(</span>
+    <span class="n">metadata</span><span class="o">=</span><span class="n">metadata_um</span><span class="p">,</span>
+    <span class="n">label_col</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span>
+    <span class="n">batch_col</span><span class="o">=</span><span class="s1">'batch'</span><span class="p">,</span>
+    <span class="n">coherence_threshold</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="n">radius</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">n_iter</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">niche</span><span class="o">.</span><span class="n">create_graphs</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">compute_kernel_and_cluster</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'approx'</span><span class="p">)</span>
+<span class="n">cluster_stats</span> <span class="o">=</span> <span class="n">niche</span><span class="o">.</span><span class="n">analyze_patterns</span><span class="p">()</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Found 14554 low coherence centers
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Creating graphs for batch cancer_p1: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 6157/6157 [00:02&lt;00:00, 2576.29it/s]
+Creating graphs for batch cancer_p2: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 4608/4608 [00:01&lt;00:00, 2613.96it/s]
+Creating graphs for batch cancer_p5: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3789/3789 [00:01&lt;00:00, 2429.46it/s]
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Computing graph kernels...
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Preparing graphs: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 14554/14554 [00:00&lt;00:00, 29923.47it/s]
+Computing kernel blocks: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 6/6 [00:39&lt;00:00,  6.60s/it, block=(2,2), size=4554x4554]
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Performing clustering...
+</pre></div></div>
+</div>
+<p>The kernel matrix below stores pairwise graph similarity. It is exposed here for inspection or downstream diagnostics; MA assignments have already been computed by <code class="docutils literal notranslate"><span class="pre">compute_kernel_and_cluster</span></code>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">km</span> <span class="o">=</span> <span class="n">niche</span><span class="o">.</span><span class="n">compute_kernel_matrix</span><span class="p">()</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Preparing graphs: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 14554/14554 [00:00&lt;00:00, 31261.41it/s]
+Computing kernel blocks: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 6/6 [00:39&lt;00:00,  6.65s/it, block=(2,2), size=4554x4554]
+</pre></div></div>
+</div>
+</section>
+<section id="4.-Inspect-and-visualize-the-MA-classes">
+<h2>4. Inspect and visualize the MA classes<a class="headerlink" href="#4.-Inspect-and-visualize-the-MA-classes" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cluster_stats</span></code> summarizes the graph clusters. The first plot shows all MA classes together. The following loops export one average graph per MA, followed by section-specific average graphs. In these API calls, <code class="docutils literal notranslate"><span class="pre">pattern_idx</span></code> is the internal name for an MA-cluster index.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cluster_stats</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>cluster</th>
+      <th>total_niches</th>
+      <th>cancer_p1_count</th>
+      <th>cancer_p2_count</th>
+      <th>cancer_p5_count</th>
+      <th>cancer_p1_proportion</th>
+      <th>cancer_p2_proportion</th>
+      <th>cancer_p5_proportion</th>
+      <th>pattern_type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>5929</td>
+      <td>2778</td>
+      <td>1546</td>
+      <td>1605</td>
+      <td>0.451194</td>
+      <td>0.335503</td>
+      <td>0.423595</td>
+      <td>Shared</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1</td>
+      <td>4373</td>
+      <td>2174</td>
+      <td>1043</td>
+      <td>1156</td>
+      <td>0.353094</td>
+      <td>0.226345</td>
+      <td>0.305094</td>
+      <td>Shared</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>2</td>
+      <td>4252</td>
+      <td>1205</td>
+      <td>2019</td>
+      <td>1028</td>
+      <td>0.195712</td>
+      <td>0.438151</td>
+      <td>0.271312</td>
+      <td>Shared</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compare all recurring MA classes in one graph-summary figure.</span>
+<span class="n">niche</span><span class="o">.</span><span class="n">plot_patterns</span><span class="p">(</span><span class="n">show_edges</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">figsize_multiplier</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+                    <span class="n">node_size_range</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+                    <span class="n">edge_width_range</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+                    <span class="n">edge_curve</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+                   <span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Found 5929 cells with pattern 0
+Found 5929 cells with pattern 0
+Found 5929 cells with pattern 0
+Found 5929 cells with pattern 0
+Found 4373 cells with pattern 1
+Found 4373 cells with pattern 1
+Found 4373 cells with pattern 1
+Found 4373 cells with pattern 1
+Found 4252 cells with pattern 2
+Found 4252 cells with pattern 2
+Found 4252 cells with pattern 2
+Found 4252 cells with pattern 2
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_13_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_13_1.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Export an average graph for each MA across all CRC sections.</span>
+<span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">clusters</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+    <span class="n">niche</span><span class="o">.</span><span class="n">get_average_pattern</span><span class="p">(</span>
+        <span class="n">pattern_idx</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span>
+        <span class="n">node_size_range</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+        <span class="n">edge_width_range</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+        <span class="n">edge_curve</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+        <span class="n">return_fig</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s1">'./results/visium-hd/microarc_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s1">_aver.pdf'</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Found 6440 cells with pattern 0
+Found 4912 cells with pattern 1
+Found 3202 cells with pattern 2
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_14_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_14_1.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_14_2.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_14_2.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_14_3.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_14_3.png" />
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Export section-specific average graphs to inspect replicate consistency.</span>
+<span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">clusters</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">niche</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+        <span class="n">niche</span><span class="o">.</span><span class="n">get_average_pattern</span><span class="p">(</span>
+            <span class="n">pattern_idx</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span>
+            <span class="n">batch_key</span><span class="o">=</span><span class="n">batch</span><span class="p">,</span>
+            <span class="n">node_size_range</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+            <span class="n">edge_width_range</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+            <span class="n">edge_curve</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+            <span class="n">return_fig</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+        <span class="p">)</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s1">'./results/visium-hd/microarc_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">batch</span><span class="si">}</span><span class="s1">.pdf'</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Found 6440 cells with pattern 0
+Found 6440 cells with pattern 0
+Found 6440 cells with pattern 0
+Found 6440 cells with pattern 0
+Found 6440 cells with pattern 0
+Found 4912 cells with pattern 1
+Found 4912 cells with pattern 1
+Found 4912 cells with pattern 1
+Found 4912 cells with pattern 1
+Found 4912 cells with pattern 1
+Found 3202 cells with pattern 2
+Found 3202 cells with pattern 2
+Found 3202 cells with pattern 2
+Found 3202 cells with pattern 2
+Found 3202 cells with pattern 2
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_1.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_2.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_2.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_3.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_3.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_4.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_4.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_5.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_5.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_6.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_6.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_7.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_7.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_8.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_8.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_9.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_9.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_10.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_10.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_11.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_11.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_12.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_12.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_13.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_13.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_14.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_14.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_15_15.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_15_15.png" />
+</div>
+</div>
+<p>Save the fitted <code class="docutils literal notranslate"><span class="pre">MicroArc</span></code> object as a checkpoint. This preserves the physically scaled coordinates, 50-micron graph membership, graph-kernel results, and MA assignments used by the communication analysis.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'./results/visium-hd/microarc_true50um.pkl'</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">niche</span><span class="p">,</span> <span class="n">handle</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="5.-Map-MA-assignments-back-to-tissue-space">
+<h2>5. Map MA assignments back to tissue space<a class="headerlink" href="#5.-Map-MA-assignments-back-to-tissue-space" title="Link to this heading">¶</a></h2>
+<p>A spot can occur in more than one overlapping local graph. The helper below records each graph’s MA assignment on its member spots for downstream summaries. The spatial overview uses the graph centers and tissue background in the same micron coordinate system.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_pattern_assignments</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">niche</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Propagate each local graph's MA label to its member cells."""</span>
+    <span class="k">if</span> <span class="n">niche</span><span class="o">.</span><span class="n">clusters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Run compute_kernel_and_cluster first"</span><span class="p">)</span>
+
+    <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s1">'niche_pattern'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'None'</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">neighbor_indices</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">neighbor_indices</span><span class="p">):</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">niche</span><span class="o">.</span><span class="n">clusters</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">neighbor_indices</span><span class="p">,</span> <span class="s1">'niche_pattern'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'Pattern_</span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s1">'</span>
+
+    <span class="k">return</span> <span class="n">adata</span>
+
+<span class="n">adata</span> <span class="o">=</span> <span class="n">add_pattern_assignments</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">niche</span><span class="p">)</span>
+
+<span class="n">adata</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">'./results/visium-hd/metadata_with_patterns.csv'</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[134]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_spatial_pattern_distribution</span><span class="p">(</span><span class="n">niche</span><span class="p">,</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s1">'batch'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plot MA graph centers in the coordinate system of each tumor section."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+    <span class="n">clusters</span> <span class="o">=</span> <span class="n">niche</span><span class="o">.</span><span class="n">clusters</span>
+    <span class="n">centers</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">niche</span><span class="o">.</span><span class="n">center_indices</span><span class="p">]</span>
+    <span class="n">batches</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="n">batch_key</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">),</span> <span class="mf">4.5</span><span class="p">))</span>
+    <span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span>
+
+    <span class="n">n_mas</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">clusters</span><span class="p">))</span>
+    <span class="n">ma_colors</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">(</span><span class="s1">'husl'</span><span class="p">,</span> <span class="n">n_mas</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">panel</span><span class="p">,</span> <span class="n">sample</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">batches</span><span class="p">):</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">panel</span><span class="p">]</span>
+        <span class="n">sample_spots</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="n">metadata</span><span class="p">[</span><span class="n">batch_key</span><span class="p">]</span> <span class="o">==</span> <span class="n">sample</span><span class="p">]</span>
+
+        <span class="n">non_tumor</span> <span class="o">=</span> <span class="n">sample_spots</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sample_spots</span><span class="p">[</span><span class="s1">'domain'</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">5</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="n">non_tumor</span><span class="p">[</span><span class="s1">'x'</span><span class="p">],</span> <span class="o">-</span><span class="n">non_tumor</span><span class="p">[</span><span class="s1">'y'</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s1">'lightgray'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">rasterized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">tumor</span> <span class="o">=</span> <span class="n">sample_spots</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sample_spots</span><span class="p">[</span><span class="s1">'domain'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">5</span><span class="p">]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="n">tumor</span><span class="p">[</span><span class="s1">'x'</span><span class="p">],</span> <span class="o">-</span><span class="n">tumor</span><span class="p">[</span><span class="s1">'y'</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="s1">'lightgray'</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">rasterized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">ma_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_mas</span><span class="p">):</span>
+            <span class="n">ma_centers</span> <span class="o">=</span> <span class="n">centers</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">clusters</span> <span class="o">==</span> <span class="n">ma_index</span><span class="p">]</span>
+            <span class="n">ma_centers</span> <span class="o">=</span> <span class="n">ma_centers</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ma_centers</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">sample_spots</span><span class="o">.</span><span class="n">index</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">ma_centers</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+                <span class="n">ma_centers</span><span class="p">[</span><span class="s1">'x'</span><span class="p">],</span> <span class="o">-</span><span class="n">ma_centers</span><span class="p">[</span><span class="s1">'y'</span><span class="p">],</span>
+                <span class="n">c</span><span class="o">=</span><span class="p">[</span><span class="n">ma_colors</span><span class="p">[</span><span class="n">ma_index</span><span class="p">]],</span> <span class="n">s</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'MA </span><span class="si">{</span><span class="n">ma_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">rasterized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">sample</span><span class="si">}</span><span class="s1"> MicroArchitecture Distribution'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">panel</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">batches</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'upper left'</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">fig</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[135]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cancer_metadata_um</span> <span class="o">=</span> <span class="n">metadata_um</span><span class="p">[</span>
+    <span class="n">metadata_um</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'cancer'</span><span class="p">)</span>
+<span class="p">]</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plot_spatial_pattern_distribution</span><span class="p">(</span><span class="n">niche</span><span class="p">,</span> <span class="n">cancer_metadata_um</span><span class="p">)</span>
+<span class="n">fig</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[135]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_21_0.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_21_0.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[137]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span>
+    <span class="s1">'./results/visium-hd/microarc_spatial_dist_tumor_true50um.pdf'</span><span class="p">,</span>
+    <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">,</span>
+<span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="6.-Nominal-ligand-receptor-analysis-across-CRC-microarchitectures">
+<h2>6. Nominal ligand-receptor analysis across CRC microarchitectures<a class="headerlink" href="#6.-Nominal-ligand-receptor-analysis-across-CRC-microarchitectures" title="Link to this heading">¶</a></h2>
+<p>CellPhoneDB is applied separately to the spots represented by each MA. The nominal permutation p-values provide the underlying interaction tables used for the molecular-network, dotplot, and tileplot summaries.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">liana.method</span><span class="w"> </span><span class="kn">import</span> <span class="n">cellphonedb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">liana</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">li</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'./results/visium-hd/microarc.pkl'</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">nominal_niche</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">analyze_nominal_lr_programs</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">microarc</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run CellPhoneDB on the unique spots represented by each MA."""</span>
+    <span class="k">if</span> <span class="n">microarc</span><span class="o">.</span><span class="n">clusters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Run compute_kernel_and_cluster first"</span><span class="p">)</span>
+
+    <span class="n">ma_adatas</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">collect_spots</span><span class="p">(</span><span class="n">graph_indices</span><span class="p">):</span>
+        <span class="n">spot_names</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span>
+                <span class="n">microarc</span><span class="o">.</span><span class="n">neighbor_indices</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">graph_indices</span>
+            <span class="p">])</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">adata</span><span class="p">[</span><span class="n">spot_names</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">ma_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">microarc</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">):</span>
+        <span class="n">graph_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">microarc</span><span class="o">.</span><span class="n">clusters</span> <span class="o">==</span> <span class="n">ma_index</span><span class="p">)</span>
+        <span class="n">ma_adata</span> <span class="o">=</span> <span class="n">collect_spots</span><span class="p">(</span><span class="n">graph_indices</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ma_adata</span><span class="o">.</span><span class="n">n_obs</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'MicroArchitecture </span><span class="si">{</span><span class="n">ma_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1"> has insufficient spots'</span>
+            <span class="p">)</span>
+
+        <span class="n">cellphonedb</span><span class="p">(</span>
+            <span class="n">ma_adata</span><span class="p">,</span>
+            <span class="n">groupby</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span>
+            <span class="n">resource_name</span><span class="o">=</span><span class="s1">'consensus'</span><span class="p">,</span>
+            <span class="n">expr_prop</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+            <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">key_added</span><span class="o">=</span><span class="s1">'cpdb_res'</span><span class="p">,</span>
+            <span class="n">use_raw</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ma_adatas</span><span class="p">[</span><span class="sa">f</span><span class="s1">'pattern_</span><span class="si">{</span><span class="n">ma_index</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">ma_adata</span>
+
+    <span class="k">return</span> <span class="n">ma_adatas</span>
+
+
+<span class="n">pattern_adatas</span> <span class="o">=</span> <span class="n">analyze_nominal_lr_programs</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">nominal_niche</span><span class="p">)</span>
+<span class="n">cts</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'Interface Fibroblasts'</span><span class="p">,</span> <span class="s1">'Immune cells'</span><span class="p">,</span> <span class="s1">'Endothelial'</span><span class="p">,</span>
+    <span class="s1">'CAF'</span><span class="p">,</span> <span class="s1">'Tumor 1'</span><span class="p">,</span> <span class="s1">'Tumor 2'</span><span class="p">,</span>
+<span class="p">]</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_molecular_network</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">,</span>
+    <span class="n">positions_obj</span><span class="p">,</span>
+    <span class="n">cell_types</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">pval_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">node_size_range</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
+    <span class="n">edge_width_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="n">edge_curve</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">cmap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">edge_cmap</span><span class="o">=</span><span class="s1">'YlOrRd'</span><span class="p">,</span>
+    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+    <span class="n">global_max_lr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">global_max_edge</span><span class="o">=</span><span class="kc">None</span>
+<span class="p">):</span>
+    <span class="n">sig_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'cellphone_pvals'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">pval_threshold</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">cell_types</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sig_df</span> <span class="o">=</span> <span class="n">sig_df</span><span class="p">[</span>
+            <span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cell_types</span><span class="p">))</span> <span class="o">&amp;</span>
+            <span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cell_types</span><span class="p">))</span>
+        <span class="p">]</span>
+
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig_df</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No interactions found between selected cell types"</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">cmap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+        <span class="n">cmap</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">(</span><span class="s1">'tab20'</span><span class="p">)[:</span><span class="nb">len</span><span class="p">(</span><span class="n">positions_obj</span><span class="o">.</span><span class="n">global_positions</span><span class="p">)]</span>
+
+    <span class="n">G</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">cell_types</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">all_cells</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">cell_types</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">all_cells</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+
+    <span class="k">for</span> <span class="n">cell_type</span> <span class="ow">in</span> <span class="n">all_cells</span><span class="p">:</span>
+        <span class="n">G</span><span class="o">.</span><span class="n">add_node</span><span class="p">(</span><span class="n">cell_type</span><span class="p">)</span>
+
+    <span class="n">node_lr_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">sig_df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">node_lr_counts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">node_lr_counts</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="n">edge_weights</span> <span class="o">=</span> <span class="n">sig_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'source'</span><span class="p">,</span> <span class="s1">'target'</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">),</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">edge_weights</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">G</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">weight</span><span class="p">)</span>
+
+    <span class="n">pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">node</span><span class="p">:</span> <span class="n">positions_obj</span><span class="o">.</span><span class="n">global_positions</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">()}</span>
+
+    <span class="n">max_count</span> <span class="o">=</span> <span class="n">global_max_lr</span> <span class="k">if</span> <span class="n">global_max_lr</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">node_lr_counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">if</span> <span class="n">node_lr_counts</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">node_sizes</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">node</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span>
+            <span class="n">node_lr_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_count</span><span class="p">],</span>
+            <span class="n">node_size_range</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">()</span>
+    <span class="p">}</span>
+
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span>
+        <span class="n">G</span><span class="p">,</span>
+        <span class="n">pos</span><span class="p">,</span>
+        <span class="n">node_size</span><span class="o">=</span><span class="p">[</span><span class="n">node_sizes</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">()],</span>
+        <span class="n">node_color</span><span class="o">=</span><span class="n">cmap</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">nodes</span><span class="p">())],</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">():</span>
+        <span class="n">edge_weights_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">G</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s2">"weight"</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">()])</span>
+
+        <span class="n">max_edge</span> <span class="o">=</span> <span class="n">global_max_edge</span> <span class="k">if</span> <span class="n">global_max_edge</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="n">edge_weights_arr</span><span class="p">)</span>
+        <span class="n">edge_widths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span>
+            <span class="n">edge_weights_arr</span><span class="p">,</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_edge</span><span class="p">],</span>
+            <span class="n">edge_width_range</span>
+        <span class="p">)</span>
+
+        <span class="n">edge_pvals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">sig_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'source'</span><span class="p">,</span> <span class="s1">'target'</span><span class="p">])[</span><span class="s1">'cellphone_pvals'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()[</span><span class="n">e</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-300</span><span class="p">)</span>
+                              <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">()])</span>
+        <span class="n">edge_colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">edge_cmap</span><span class="p">)(</span>
+            <span class="p">(</span><span class="n">edge_pvals</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">edge_pvals</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">edge_pvals</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">edge_pvals</span><span class="p">))</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="p">(</span><span class="n">node1</span><span class="p">,</span> <span class="n">node2</span><span class="p">),</span> <span class="n">width</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">(),</span> <span class="n">edge_widths</span><span class="p">,</span> <span class="n">edge_colors</span><span class="p">):</span>
+            <span class="n">pos1</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="n">node1</span><span class="p">]</span>
+            <span class="n">pos2</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="n">node2</span><span class="p">]</span>
+
+            <span class="n">connection</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">ConnectionStyle</span><span class="o">.</span><span class="n">Arc3</span><span class="p">(</span><span class="n">rad</span><span class="o">=</span><span class="n">edge_curve</span><span class="p">)</span>
+            <span class="n">edge_patch</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">FancyArrowPatch</span><span class="p">(</span>
+                <span class="n">pos1</span><span class="p">,</span>
+                <span class="n">pos2</span><span class="p">,</span>
+                <span class="n">connectionstyle</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
+                <span class="n">arrowstyle</span><span class="o">=</span><span class="s1">'-|&gt;'</span><span class="p">,</span>
+                <span class="n">linewidth</span><span class="o">=</span><span class="n">width</span><span class="p">,</span>
+                <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+                <span class="n">shrinkB</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+                <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span>
+            <span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">edge_patch</span><span class="p">)</span>
+
+        <span class="n">sm</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span>
+            <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">edge_cmap</span><span class="p">),</span>
+            <span class="n">norm</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">edge_pvals</span><span class="p">),</span> <span class="n">vmax</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">edge_pvals</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="n">cbar</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">sm</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+        <span class="n">cbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s1">'-log10(p-value)'</span><span class="p">)</span>
+
+    <span class="n">label_pos</span> <span class="o">=</span> <span class="p">{</span><span class="n">node</span><span class="p">:</span> <span class="p">(</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">pos</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span>
+        <span class="n">G</span><span class="p">,</span>
+        <span class="n">label_pos</span><span class="p">,</span>
+        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+        <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span>
+        <span class="s2">"Molecular Communication Network</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"(Edge width: number of L-R pairs, Edge color: significance)"</span><span class="p">,</span>
+        <span class="n">pad</span><span class="o">=</span><span class="mi">20</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">G</span>
+</pre></div>
+</div>
+</div>
+<section id="6.1-Molecular-communication-networks">
+<h3>6.1 Molecular communication networks<a class="headerlink" href="#6.1-Molecular-communication-networks" title="Link to this heading">¶</a></h3>
+<p>Node size is the number of retained ligand-receptor pairs involving a cell type, edge width is the number of pairs for a source-target direction, and edge color represents nominal p-value significance. The panels are ordered from MA 1 to MA 3.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">global_max_lr_pairs</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">global_max_edge_pairs</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">pattern_adatas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="n">pattern_adata</span> <span class="o">=</span> <span class="n">pattern_adatas</span><span class="p">[</span><span class="n">pattern</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">continue</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span>
+    <span class="n">sig_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'cellphone_pvals'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">]</span>
+
+    <span class="n">sig_df</span> <span class="o">=</span> <span class="n">sig_df</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cts</span><span class="p">))</span> <span class="o">&amp;</span>
+        <span class="p">(</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cts</span><span class="p">))</span>
+    <span class="p">]</span>
+
+    <span class="n">lr_counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">sig_df</span><span class="p">[</span><span class="s1">'source'</span><span class="p">],</span> <span class="n">sig_df</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]])</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+    <span class="n">global_max_lr_pairs</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">global_max_lr_pairs</span><span class="p">,</span> <span class="n">lr_counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lr_counts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">edge_counts</span> <span class="o">=</span> <span class="n">sig_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'source'</span><span class="p">,</span> <span class="s1">'target'</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+    <span class="n">global_max_edge_pairs</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">global_max_edge_pairs</span><span class="p">,</span> <span class="n">edge_counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_counts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">pattern_adatas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="n">pattern_adata</span> <span class="o">=</span> <span class="n">pattern_adatas</span><span class="p">[</span><span class="n">pattern</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">continue</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">G</span> <span class="o">=</span> <span class="n">plot_molecular_network</span><span class="p">(</span>
+        <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">],</span>
+        <span class="n">nominal_niche</span><span class="p">,</span>
+        <span class="n">cell_types</span><span class="o">=</span><span class="n">cts</span><span class="p">,</span>
+        <span class="n">pval_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+        <span class="n">edge_cmap</span><span class="o">=</span><span class="s1">'Spectral_r'</span><span class="p">,</span>
+        <span class="n">node_size_range</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span>
+        <span class="n">edge_width_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+        <span class="n">edge_curve</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+        <span class="n">global_max_lr</span><span class="o">=</span><span class="n">global_max_lr_pairs</span><span class="p">,</span>
+        <span class="n">global_max_edge</span><span class="o">=</span><span class="n">global_max_edge_pairs</span>
+    <span class="p">)</span>
+
+    <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Micro-Architecture </span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.02</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./results/visium-hd/microarc_mole_</span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2">.pdf"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_27_0.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_27_0.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_27_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_27_1.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_27_2.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_27_2.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[60]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">pattern_adatas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="n">pattern_adata</span> <span class="o">=</span> <span class="n">pattern_adatas</span><span class="p">[</span><span class="n">pattern</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./results/visium-hd/cpdb_microarc_mole_</span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="6.2-Nominal-p-tileplots">
+<h3>6.2 Nominal-p tileplots<a class="headerlink" href="#6.2-Nominal-p-tileplots" title="Link to this heading">¶</a></h3>
+<p>Each panel shows the top 20 CellPhoneDB interactions for one MA, ordered by nominal permutation p-value. The panels are ordered from MA 1 to MA 3.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[64]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotnine</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+
+<span class="n">cts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Interface Fibroblasts'</span><span class="p">,</span> <span class="s1">'Immune cells'</span><span class="p">,</span> <span class="s1">'Endothelial'</span><span class="p">,</span> <span class="s1">'CAF'</span><span class="p">,</span> <span class="s1">'Tumor 1'</span><span class="p">,</span> <span class="s1">'Tumor 2'</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">pattern_adatas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="n">pattern_adata</span> <span class="o">=</span> <span class="n">pattern_adatas</span><span class="p">[</span><span class="n">pattern</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">li</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">tileplot</span><span class="p">(</span><span class="n">adata</span> <span class="o">=</span> <span class="n">pattern_adata</span><span class="p">,</span>
+                         <span class="n">fill</span><span class="o">=</span><span class="s1">'means'</span><span class="p">,</span>
+                         <span class="n">label</span><span class="o">=</span><span class="s1">'props'</span><span class="p">,</span>
+                         <span class="n">label_fun</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                         <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+                         <span class="n">orderby</span><span class="o">=</span><span class="s1">'cellphone_pvals'</span><span class="p">,</span>
+                         <span class="n">orderby_ascending</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                         <span class="n">source_labels</span><span class="o">=</span><span class="n">cts</span><span class="p">,</span>
+                         <span class="n">target_labels</span><span class="o">=</span><span class="n">cts</span><span class="p">,</span>
+                         <span class="n">uns_key</span><span class="o">=</span><span class="s1">'cpdb_res'</span><span class="p">,</span>
+                         <span class="n">source_title</span><span class="o">=</span><span class="s1">'Ligand'</span><span class="p">,</span>
+                         <span class="n">target_title</span><span class="o">=</span><span class="s1">'Receptor'</span><span class="p">,</span>
+                         <span class="n">figure_size</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+                         <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./results/visium-hd/cpdb_microarc_</span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2">_tileplot.pdf"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_30_0.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_30_0.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_30_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_30_1.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_30_2.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_30_2.png" />
+</div>
+</div>
+</section>
+<section id="6.3-Nominal-p-dotplots">
+<h3>6.3 Nominal-p dotplots<a class="headerlink" href="#6.3-Nominal-p-dotplots" title="Link to this heading">¶</a></h3>
+<p>Dot size represents the nominal CellPhoneDB permutation p-value and dot color represents the ligand-receptor mean. The panels are ordered from MA 1 to MA 3.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[65]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+
+<span class="n">cts</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Interface Fibroblasts'</span><span class="p">,</span> <span class="s1">'Immune cells'</span><span class="p">,</span> <span class="s1">'Endothelial'</span><span class="p">,</span> <span class="s1">'CAF'</span><span class="p">,</span> <span class="s1">'Tumor 1'</span><span class="p">,</span> <span class="s1">'Tumor 2'</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">pattern_adatas</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="n">pattern_adata</span> <span class="o">=</span> <span class="n">pattern_adatas</span><span class="p">[</span><span class="n">pattern</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">pattern_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">li</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">dotplot</span><span class="p">(</span><span class="n">adata</span> <span class="o">=</span> <span class="n">pattern_adata</span><span class="p">,</span>
+                  <span class="n">colour</span><span class="o">=</span><span class="s1">'lr_means'</span><span class="p">,</span>
+                  <span class="n">size</span><span class="o">=</span><span class="s1">'cellphone_pvals'</span><span class="p">,</span>
+                  <span class="n">inverse_size</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># we inverse sign since we want small p-values to have large sizes</span>
+                  <span class="c1"># source_labels=['CD34+', 'CD56+ NK', 'CD14+ Monocyte'],</span>
+                  <span class="c1"># target_labels=['CD34+', 'CD56+ NK'],</span>
+                  <span class="n">source_labels</span><span class="o">=</span><span class="n">cts</span><span class="p">,</span>
+                  <span class="n">target_labels</span><span class="o">=</span><span class="n">cts</span><span class="p">,</span>
+                  <span class="n">figure_size</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span>
+                  <span class="n">filter_fun</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s1">'cellphone_pvals'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mf">0.05</span><span class="p">,</span>
+                  <span class="n">uns_key</span><span class="o">=</span><span class="s1">'cpdb_res'</span> <span class="c1"># uns_key to use, default is 'liana_res'</span>
+                 <span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"./results/visium-hd/cpdb_microarc_</span><span class="si">{</span><span class="n">pattern</span><span class="si">}</span><span class="s2">_dotplot.pdf"</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_32_0.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_32_0.png" />
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_32_1.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_32_1.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/notebooks_crc_visium_hd_microarchitecture_32_2.png" src="../_images/notebooks_crc_visium_hd_microarchitecture_32_2.png" />
+</div>
+</div>
+</section>
+</section>
+<section id="7.-BH-FDR-post-processing-for-revised-CRC-figures">
+<h2>7. BH-FDR post-processing for revised CRC figures<a class="headerlink" href="#7.-BH-FDR-post-processing-for-revised-CRC-figures" title="Link to this heading">¶</a></h2>
+<p>For each MA, the union of spots from all member graphs is analyzed once, so overlapping local graphs do not duplicate spots within that MA. CellPhoneDB estimates ligand-receptor activity by cell type. Benjamini-Hochberg correction is applied independently to the complete CellPhoneDB result table from each MA. The corrected tables support the molecular networks in the revised main figure and the MA-specific dotplots and tileplots in the supplementary figures.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">liana.method</span><span class="w"> </span><span class="kn">import</span> <span class="n">cellphonedb</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">liana</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">li</span>
+
+<span class="n">lr_output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'./results/visium-hd/lr-analyses-true50um'</span><span class="p">)</span>
+<span class="n">lr_output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_ma_expression</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">niche</span><span class="p">,</span> <span class="n">ma_index</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return unique spots represented by all local graphs in one MA."""</span>
+    <span class="n">graph_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">clusters</span> <span class="o">==</span> <span class="n">ma_index</span><span class="p">)</span>
+    <span class="n">spot_names</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">niche</span><span class="o">.</span><span class="n">neighbor_indices</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">graph_indices</span><span class="p">])</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">spot_names</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">adata</span><span class="o">.</span><span class="n">obs_names</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'MA </span><span class="si">{</span><span class="n">ma_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s1"> unmatched spots'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">adata</span><span class="p">[</span><span class="n">spot_names</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add_bh_fdr</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">p_column</span><span class="o">=</span><span class="s1">'cellphone_pvals'</span><span class="p">,</span> <span class="n">output_column</span><span class="o">=</span><span class="s1">'bh_fdr'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Apply Benjamini-Hochberg correction to all finite p-values in a table."""</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">p_values</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="n">p_column</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">adjusted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">p_values</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">valid_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p_values</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">valid_indices</span><span class="p">):</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">valid_indices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">p_values</span><span class="p">[</span><span class="n">valid_indices</span><span class="p">])]</span>
+        <span class="n">ranked</span> <span class="o">=</span> <span class="n">p_values</span><span class="p">[</span><span class="n">order</span><span class="p">]</span>
+        <span class="n">ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">ranked_adjusted</span> <span class="o">=</span> <span class="n">ranked</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">order</span><span class="p">)</span> <span class="o">/</span> <span class="n">ranks</span>
+        <span class="n">ranked_adjusted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">ranked_adjusted</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">adjusted</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">ranked_adjusted</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">[</span><span class="n">output_column</span><span class="p">]</span> <span class="o">=</span> <span class="n">adjusted</span>
+    <span class="k">return</span> <span class="n">result</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ma_cpdb</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">ma_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">):</span>
+    <span class="n">ma_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'MA_</span><span class="si">{</span><span class="n">ma_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span>
+    <span class="n">ma_adata</span> <span class="o">=</span> <span class="n">collect_ma_expression</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">niche</span><span class="p">,</span> <span class="n">ma_index</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ma_adata</span><span class="o">.</span><span class="n">n_obs</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ma_name</span><span class="si">}</span><span class="s1"> has insufficient spots for CellPhoneDB'</span><span class="p">)</span>
+
+    <span class="n">cellphonedb</span><span class="p">(</span>
+        <span class="n">ma_adata</span><span class="p">,</span>
+        <span class="n">groupby</span><span class="o">=</span><span class="s1">'cell_type'</span><span class="p">,</span>
+        <span class="n">resource_name</span><span class="o">=</span><span class="s1">'consensus'</span><span class="p">,</span>
+        <span class="n">expr_prop</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">key_added</span><span class="o">=</span><span class="s1">'cpdb_res'</span><span class="p">,</span>
+        <span class="n">use_raw</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ma_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span> <span class="o">=</span> <span class="n">add_bh_fdr</span><span class="p">(</span><span class="n">ma_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">])</span>
+    <span class="n">ma_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">lr_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'niche_pattern_</span><span class="si">{</span><span class="n">ma_index</span><span class="si">}</span><span class="s1">_cellphonedb_bh_fdr.csv'</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">ma_cpdb</span><span class="p">[</span><span class="n">ma_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">ma_adata</span>
+<br/></pre></div>
+</div>
+</div>
+<section id="7.1-BH-FDR-dotplots-and-tileplots">
+<h3>7.1 BH-FDR dotplots and tileplots<a class="headerlink" href="#7.1-BH-FDR-dotplots-and-tileplots" title="Link to this heading">¶</a></h3>
+<p>Dot size represents the BH-FDR-adjusted CellPhoneDB permutation p-value and dot color represents the ligand-receptor mean. Tileplots show the top 20 interactions ranked by BH-FDR, with labels indicating the expression-proportion criterion.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">crc_cell_types</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'Interface Fibroblasts'</span><span class="p">,</span> <span class="s1">'Immune cells'</span><span class="p">,</span> <span class="s1">'Endothelial'</span><span class="p">,</span>
+    <span class="s1">'CAF'</span><span class="p">,</span> <span class="s1">'Tumor 1'</span><span class="p">,</span> <span class="s1">'Tumor 2'</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">for</span> <span class="n">ma_index</span><span class="p">,</span> <span class="n">ma_adata</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ma_cpdb</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">ma_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">]</span>
+    <span class="n">present_sources</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">crc_cell_types</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'source'</span><span class="p">])]</span>
+    <span class="n">present_targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">crc_cell_types</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'target'</span><span class="p">])]</span>
+
+    <span class="n">dotplot</span> <span class="o">=</span> <span class="n">li</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">dotplot</span><span class="p">(</span>
+        <span class="n">liana_res</span><span class="o">=</span><span class="n">result</span><span class="p">,</span>
+        <span class="n">colour</span><span class="o">=</span><span class="s1">'lr_means'</span><span class="p">,</span>
+        <span class="n">size</span><span class="o">=</span><span class="s1">'bh_fdr'</span><span class="p">,</span>
+        <span class="n">inverse_size</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">source_labels</span><span class="o">=</span><span class="n">present_sources</span><span class="p">,</span>
+        <span class="n">target_labels</span><span class="o">=</span><span class="n">present_targets</span><span class="p">,</span>
+        <span class="n">filter_fun</span><span class="o">=</span><span class="k">lambda</span> <span class="n">frame</span><span class="p">:</span> <span class="n">frame</span><span class="p">[</span><span class="s1">'bh_fdr'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mf">0.05</span><span class="p">,</span>
+        <span class="n">figure_size</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">dotplot</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+        <span class="n">lr_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'cpdb_microarc_pattern_</span><span class="si">{</span><span class="n">ma_index</span><span class="si">}</span><span class="s1">_dotplot.pdf'</span><span class="p">,</span>
+        <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">tileplot</span> <span class="o">=</span> <span class="n">li</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">tileplot</span><span class="p">(</span>
+        <span class="n">liana_res</span><span class="o">=</span><span class="n">result</span><span class="p">,</span>
+        <span class="n">fill</span><span class="o">=</span><span class="s1">'means'</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s1">'props'</span><span class="p">,</span>
+        <span class="n">label_fun</span><span class="o">=</span><span class="k">lambda</span> <span class="n">value</span><span class="p">:</span> <span class="s1">'*'</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+        <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+        <span class="n">orderby</span><span class="o">=</span><span class="s1">'bh_fdr'</span><span class="p">,</span>
+        <span class="n">orderby_ascending</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">source_labels</span><span class="o">=</span><span class="n">present_sources</span><span class="p">,</span>
+        <span class="n">target_labels</span><span class="o">=</span><span class="n">present_targets</span><span class="p">,</span>
+        <span class="n">source_title</span><span class="o">=</span><span class="s1">'Ligand'</span><span class="p">,</span>
+        <span class="n">target_title</span><span class="o">=</span><span class="s1">'Receptor'</span><span class="p">,</span>
+        <span class="n">figure_size</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">tileplot</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+        <span class="n">lr_output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s1">'cpdb_microarc_pattern_</span><span class="si">{</span><span class="n">ma_index</span><span class="si">}</span><span class="s1">_tileplot.pdf'</span><span class="p">,</span>
+        <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="7.2-BH-FDR-molecular-communication-networks">
+<h3>7.2 BH-FDR molecular communication networks<a class="headerlink" href="#7.2-BH-FDR-molecular-communication-networks" title="Link to this heading">¶</a></h3>
+<p>Each network retains ligand-receptor pairs with BH-FDR below 0.05 among the six CRC cell types used in the MA interpretation. Node size is the number of retained pairs involving that cell type, edge width is the number of retained pairs for that source-target direction, and edge color is the mean BH-FDR significance for that direction. All three MAs share node, edge, and color scales.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Normalize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.cm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarMappable</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_ma_network</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">cell_types</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
+    <span class="n">retained</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span>
+        <span class="n">result</span><span class="p">[</span><span class="s1">'bh_fdr'</span><span class="p">]</span><span class="o">.</span><span class="n">lt</span><span class="p">(</span><span class="n">threshold</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="n">result</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cell_types</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="n">result</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cell_types</span><span class="p">)</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">edge_summary</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">retained</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'source'</span><span class="p">,</span> <span class="s1">'target'</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">pair_count</span><span class="o">=</span><span class="p">(</span><span class="s1">'bh_fdr'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">),</span> <span class="n">mean_bh_fdr</span><span class="o">=</span><span class="p">(</span><span class="s1">'bh_fdr'</span><span class="p">,</span> <span class="s1">'mean'</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">node_counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">retained</span><span class="p">[</span><span class="s1">'source'</span><span class="p">],</span> <span class="n">retained</span><span class="p">[</span><span class="s1">'target'</span><span class="p">]])</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">retained</span><span class="p">,</span> <span class="n">edge_summary</span><span class="p">,</span> <span class="n">node_counts</span>
+
+
+<span class="n">network_data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">name</span><span class="p">:</span> <span class="n">prepare_ma_network</span><span class="p">(</span><span class="n">ma_adata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s1">'cpdb_res'</span><span class="p">],</span> <span class="n">crc_cell_types</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">ma_adata</span> <span class="ow">in</span> <span class="n">ma_cpdb</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<span class="p">}</span>
+<span class="n">max_node_count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">counts</span> <span class="ow">in</span> <span class="n">network_data</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)),</span>
+    <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">max_edge_count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="s1">'pair_count'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">network_data</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">)),</span>
+    <span class="n">default</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">edge_score_arrays</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="s1">'mean_bh_fdr'</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1e-300</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">network_data</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
+<span class="p">]</span>
+<span class="n">all_edge_scores</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">edge_score_arrays</span><span class="p">)</span> <span class="k">if</span> <span class="n">edge_score_arrays</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
+<span class="p">)</span>
+<span class="n">score_min</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">all_edge_scores</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_edge_scores</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+<span class="n">score_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">all_edge_scores</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_edge_scores</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span>
+<span class="k">if</span> <span class="n">score_max</span> <span class="o">&lt;=</span> <span class="n">score_min</span><span class="p">:</span>
+    <span class="n">score_max</span> <span class="o">=</span> <span class="n">score_min</span> <span class="o">+</span> <span class="mf">1.0</span>
+<span class="n">score_norm</span> <span class="o">=</span> <span class="n">Normalize</span><span class="p">(</span><span class="n">vmin</span><span class="o">=</span><span class="n">score_min</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="n">score_max</span><span class="p">)</span>
+
+<span class="n">all_cell_types</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">niche</span><span class="o">.</span><span class="n">global_positions</span><span class="p">)</span>
+<span class="n">node_colors</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">all_cell_types</span><span class="p">,</span> <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">tab20</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_cell_types</span><span class="p">)))))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">niche</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ma_index</span><span class="p">,</span> <span class="p">(</span><span class="n">ma_name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">node_counts</span><span class="p">))</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">network_data</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">ma_index</span><span class="p">]</span>
+    <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">DiGraph</span><span class="p">()</span>
+    <span class="n">graph</span><span class="o">.</span><span class="n">add_nodes_from</span><span class="p">(</span><span class="n">crc_cell_types</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">edges</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">source</span><span class="p">,</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">target</span><span class="p">,</span>
+            <span class="n">pair_count</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">pair_count</span><span class="p">,</span>
+            <span class="n">mean_bh_fdr</span><span class="o">=</span><span class="n">row</span><span class="o">.</span><span class="n">mean_bh_fdr</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="n">positions</span> <span class="o">=</span> <span class="p">{</span><span class="n">node</span><span class="p">:</span> <span class="n">niche</span><span class="o">.</span><span class="n">global_positions</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">}</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">node_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_node_count</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span>
+    <span class="p">]</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_nodes</span><span class="p">(</span>
+        <span class="n">graph</span><span class="p">,</span> <span class="n">positions</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">node_size</span><span class="o">=</span><span class="n">sizes</span><span class="p">,</span>
+        <span class="n">node_color</span><span class="o">=</span><span class="p">[</span><span class="n">node_colors</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">],</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">attributes</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">attributes</span><span class="p">[</span><span class="s1">'pair_count'</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">max_edge_count</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">attributes</span><span class="p">[</span><span class="s1">'mean_bh_fdr'</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-300</span><span class="p">)</span>
+        <span class="n">arrow</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">FancyArrowPatch</span><span class="p">(</span>
+            <span class="n">positions</span><span class="p">[</span><span class="n">source</span><span class="p">],</span> <span class="n">positions</span><span class="p">[</span><span class="n">target</span><span class="p">],</span>
+            <span class="n">connectionstyle</span><span class="o">=</span><span class="n">patches</span><span class="o">.</span><span class="n">ConnectionStyle</span><span class="o">.</span><span class="n">Arc3</span><span class="p">(</span><span class="n">rad</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span>
+            <span class="n">arrowstyle</span><span class="o">=</span><span class="s1">'-|&gt;'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">Spectral_r</span><span class="p">(</span><span class="n">score_norm</span><span class="p">(</span><span class="n">score</span><span class="p">)),</span>
+            <span class="n">mutation_scale</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">shrinkA</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">shrinkB</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">arrow</span><span class="p">)</span>
+
+    <span class="n">label_positions</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">node</span><span class="p">:</span> <span class="p">(</span><span class="n">position</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">position</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx_labels</span><span class="p">(</span>
+        <span class="n">graph</span><span class="p">,</span> <span class="n">label_positions</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'none'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'MicroArchitecture </span><span class="si">{</span><span class="n">ma_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+
+<span class="n">colorbar</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
+    <span class="n">ScalarMappable</span><span class="p">(</span><span class="n">norm</span><span class="o">=</span><span class="n">score_norm</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'Spectral_r'</span><span class="p">),</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">'horizontal'</span><span class="p">,</span> <span class="n">fraction</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">colorbar</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s1">'-log10(BH-FDR)'</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span>
+    <span class="n">lr_output_dir</span> <span class="o">/</span> <span class="s1">'microarc_mole_patterns_bh_fdr_stacked.pdf'</span><span class="p">,</span>
+    <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span>
+    <span class="n">lr_output_dir</span> <span class="o">/</span> <span class="s1">'microarc_mole_patterns_bh_fdr_stacked.png'</span><span class="p">,</span>
+    <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+    <span class="n">bbox_inches</span><span class="o">=</span><span class="s1">'tight'</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="prostate_slideseq_v2_microarchitecture.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Prostate Slide-seq V2 microarchitecture analysis</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../usages/results.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Results Storage</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2024, Lounan Li
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Tutorial: CRC Visium HD microarchitecture analysis</a><ul>
+<li><a class="reference internal" href="#1.-Import-analysis-dependencies">1. Import analysis dependencies</a></li>
+<li><a class="reference internal" href="#2.-Load-STEP-outputs-and-expression-data">2. Load STEP outputs and expression data</a></li>
+<li><a class="reference internal" href="#3.-Build-and-cluster-low-coherence-local-graphs">3. Build and cluster low-coherence local graphs</a></li>
+<li><a class="reference internal" href="#4.-Inspect-and-visualize-the-MA-classes">4. Inspect and visualize the MA classes</a></li>
+<li><a class="reference internal" href="#5.-Map-MA-assignments-back-to-tissue-space">5. Map MA assignments back to tissue space</a></li>
+<li><a class="reference internal" href="#6.-Nominal-ligand-receptor-analysis-across-CRC-microarchitectures">6. Nominal ligand-receptor analysis across CRC microarchitectures</a><ul>
+<li><a class="reference internal" href="#6.1-Molecular-communication-networks">6.1 Molecular communication networks</a></li>
+<li><a class="reference internal" href="#6.2-Nominal-p-tileplots">6.2 Nominal-p tileplots</a></li>
+<li><a class="reference internal" href="#6.3-Nominal-p-dotplots">6.3 Nominal-p dotplots</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#7.-BH-FDR-post-processing-for-revised-CRC-figures">7. BH-FDR post-processing for revised CRC figures</a><ul>
+<li><a class="reference internal" href="#7.1-BH-FDR-dotplots-and-tileplots">7.1 BH-FDR dotplots and tileplots</a></li>
+<li><a class="reference internal" href="#7.2-BH-FDR-molecular-communication-networks">7.2 BH-FDR molecular communication networks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=a06671a6"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

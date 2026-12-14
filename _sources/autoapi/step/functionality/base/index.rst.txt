@@ -62,6 +62,16 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`split_rate <step.functionality.base.FunctionalBase.split_rate>`
+        - \-
+      * - :py:obj:`use_earlystop <step.functionality.base.FunctionalBase.use_earlystop>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -75,6 +85,16 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: split_rate
+      :value: '0.0'
+
+      
+
+   .. py:attribute:: use_earlystop
+      :value: 'True'
+
+      
 
    .. py:method:: run(adata: anndata.AnnData, dataset: step.utils.dataset.BaseDataset | step.utils.dataset.MaskedDataset, epochs=1, batch_size: int | None = None, split_rate=0.2, key_added='X_rep', obs_key=None, call_func=None, kl_cutoff=None, reset=False, beta=0.01, lr=0.001)
 

@@ -46,6 +46,20 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`model <step.functionality.comps.model_ops.ModelOps.model>`
+        - \-
+      * - :py:obj:`kl_cutoff <step.functionality.comps.model_ops.ModelOps.kl_cutoff>`
+        - \-
+      * - :py:obj:`kl_start_pg <step.functionality.comps.model_ops.ModelOps.kl_start_pg>`
+        - \-
+      * - :py:obj:`device <step.functionality.comps.model_ops.ModelOps.device>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -89,6 +103,24 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: model
+
+      
+
+   .. py:attribute:: kl_cutoff
+      :value: 'None'
+
+      
+
+   .. py:attribute:: kl_start_pg
+      :value: '0.9'
+
+      
+
+   .. py:attribute:: device
+
+      
 
    .. py:method:: set_kl_cutoff(kl_cutoff)
 
@@ -163,7 +195,7 @@ Classes
       :param adata: an AnnData object
       :type adata: AnnData
       :param dataset: _description_
-      :type dataset: _type_
+      :type dataset: BaseDataset
       :param key_added: _description_. Defaults to 'X_rep'.
       :type key_added: str, optional
 

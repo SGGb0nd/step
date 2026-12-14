@@ -57,6 +57,16 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`net <step.models.extension.BatchAwareScale.net>`
+        - \-
+      * - :py:obj:`act <step.models.extension.BatchAwareScale.act>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -68,6 +78,14 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: net
+
+      
+
+   .. py:attribute:: act
+
+      
 
    .. py:method:: forward(x, batch)
 
@@ -116,6 +134,20 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`mean <step.models.extension.BatchAwareLayerNorm.mean>`
+        - \-
+      * - :py:obj:`scale <step.models.extension.BatchAwareLayerNorm.scale>`
+        - \-
+      * - :py:obj:`layernorm <step.models.extension.BatchAwareLayerNorm.layernorm>`
+        - \-
+      * - :py:obj:`act <step.models.extension.BatchAwareLayerNorm.act>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -128,12 +160,28 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: mean
+
+      
+
+   .. py:attribute:: scale
+
+      
+
+   .. py:attribute:: layernorm
+
+      
+
+   .. py:attribute:: act
+
+      
+
    .. py:method:: forward(x, batch)
 
 
 
 
-.. py:class:: NrmlsBC(num_batches: int, num_classes: int = 1, dispersion: Literal[gene, batch-gene] = 'batch-gene', use_l_scale=False, **kwargs)
+.. py:class:: NrmlsBC(num_batches: int, num_classes: int = 1, dispersion: Literal['gene', 'batch-gene'] = 'batch-gene', use_l_scale=False, **kwargs)
 
    Bases: :py:obj:`step.models.transcriptformer.TranscriptFormer`
 
@@ -192,6 +240,20 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`num_batches <step.models.extension.NrmlsBC.num_batches>`
+        - \-
+      * - :py:obj:`batch_emb_dim <step.models.extension.NrmlsBC.batch_emb_dim>`
+        - \-
+      * - :py:obj:`batch_embedding <step.models.extension.NrmlsBC.batch_embedding>`
+        - \-
+      * - :py:obj:`batch_readout <step.models.extension.NrmlsBC.batch_readout>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -225,6 +287,22 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: num_batches
+
+      
+
+   .. py:attribute:: batch_emb_dim
+
+      
+
+   .. py:attribute:: batch_embedding
+
+      
+
+   .. py:attribute:: batch_readout
+
+      
 
    .. py:method:: encode_ts(x, batch_rep)
 

@@ -46,7 +46,7 @@ Overview
 Classes
 -------
 
-.. py:class:: ScMode
+.. py:class:: ScMode(*args, **kwds)
 
    Bases: :py:obj:`enum.Enum`
 
@@ -90,23 +90,23 @@ Classes
    .. rubric:: Members
 
    .. py:attribute:: single_batch
-      :value: ['gene_expr']
+      :value: "['gene_expr']"
 
       
 
    .. py:attribute:: multi_batches
-      :value: ['gene_expr', 'batch_label']
+      :value: "['gene_expr', 'batch_label']"
 
       
 
    .. py:attribute:: multi_batches_with_ct
-      :value: ['gene_expr', 'class_label', 'batch_label']
+      :value: "['gene_expr', 'class_label', 'batch_label']"
 
       
 
 
 
-.. py:class:: StMode
+.. py:class:: StMode(*args, **kwds)
 
    Bases: :py:obj:`enum.Enum`
 
@@ -158,22 +158,22 @@ Classes
    .. rubric:: Members
 
    .. py:attribute:: single_batch
-      :value: ['gene_expr']
+      :value: "['gene_expr']"
 
       
 
    .. py:attribute:: multi_batches
-      :value: ['gene_expr', 'batch_label']
+      :value: "['gene_expr', 'batch_label']"
 
       
 
    .. py:attribute:: with_rep
-      :value: ['gene_expr', 'rep', 'batch_label']
+      :value: "['gene_expr', 'rep', 'batch_label']"
 
       
 
    .. py:attribute:: with_domains
-      :value: ['gene_expr', 'rep', 'domains', 'batch_label']
+      :value: "['gene_expr', 'rep', 'domains', 'batch_label']"
 
       
 
@@ -213,6 +213,14 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`original_dataset <step.utils.dataset.MaskedDataset.original_dataset>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -227,6 +235,11 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: original_dataset
+      :type: BaseDataset
+
+      
+
    .. py:method:: set_mode(mode=None)
 
       Sets the mode of the original dataset.
@@ -238,7 +251,7 @@ Classes
       :rtype: str
 
 
-   .. py:method:: subset(key=True, col=None, exclude=True)
+   .. py:method:: subset(key: Iterable = True, col=None, exclude=True)
 
       Returns a new MaskedDataset object representing a subset of the current subset.
 
@@ -397,6 +410,32 @@ Classes
         - \-
       * - :py:obj:`recieve_fields <step.utils.dataset.BaseDataset.recieve_fields>`
         - \-
+      * - :py:obj:`is_human <step.utils.dataset.BaseDataset.is_human>`
+        - \-
+      * - :py:obj:`n_top_genes <step.utils.dataset.BaseDataset.n_top_genes>`
+        - \-
+      * - :py:obj:`geneset <step.utils.dataset.BaseDataset.geneset>`
+        - \-
+      * - :py:obj:`num_batches <step.utils.dataset.BaseDataset.num_batches>`
+        - \-
+      * - :py:obj:`num_classes <step.utils.dataset.BaseDataset.num_classes>`
+        - \-
+      * - :py:obj:`received_layer_key <step.utils.dataset.BaseDataset.received_layer_key>`
+        - \-
+      * - :py:obj:`layer_key <step.utils.dataset.BaseDataset.layer_key>`
+        - \-
+      * - :py:obj:`batch_key <step.utils.dataset.BaseDataset.batch_key>`
+        - \-
+      * - :py:obj:`logarithm_first <step.utils.dataset.BaseDataset.logarithm_first>`
+        - \-
+      * - :py:obj:`hvg_method <step.utils.dataset.BaseDataset.hvg_method>`
+        - \-
+      * - :py:obj:`filtered <step.utils.dataset.BaseDataset.filtered>`
+        - \-
+      * - :py:obj:`log_transformed <step.utils.dataset.BaseDataset.log_transformed>`
+        - \-
+      * - :py:obj:`adata <step.utils.dataset.BaseDataset.adata>`
+        - \-
 
 
    .. list-table:: Methods
@@ -421,14 +460,80 @@ Classes
    .. rubric:: Members
 
    .. py:attribute:: read_fields
+      :value: "('adata', 'log_transformed', 'logarithm_first', 'geneset', 'n_top_genes', 'layer_key', 'batch_key')"
 
       
 
    .. py:attribute:: process_fields
+      :value: "('adata', 'is_human', 'layer_key', 'batch_key', 'geneset', 'log_transformed', 'logarithm_first',..."
 
       
 
    .. py:attribute:: recieve_fields
+      :value: "('gene_expr', 'adata', 'batch_label', '_batch_codes', 'layer_key')"
+
+      
+
+   .. py:attribute:: is_human
+
+      
+
+   .. py:attribute:: n_top_genes
+      :value: '2000'
+
+      
+
+   .. py:attribute:: geneset
+      :value: 'None'
+
+      
+
+   .. py:attribute:: num_batches
+      :value: '1'
+
+      
+
+   .. py:attribute:: num_classes
+      :value: 'None'
+
+      
+
+   .. py:attribute:: received_layer_key
+      :value: 'None'
+
+      
+
+   .. py:attribute:: layer_key
+      :value: 'None'
+
+      
+
+   .. py:attribute:: batch_key
+      :value: 'None'
+
+      
+
+   .. py:attribute:: logarithm_first
+      :value: 'False'
+
+      
+
+   .. py:attribute:: hvg_method
+      :value: "'seurat_v3'"
+
+      
+
+   .. py:attribute:: filtered
+      :value: 'False'
+
+      
+
+   .. py:attribute:: log_transformed
+      :value: 'False'
+
+      
+
+   .. py:attribute:: adata
 
       
 
@@ -471,7 +576,7 @@ Classes
       :param \*\*process_config: Keyword arguments for the processing configuration.
 
 
-   .. py:method:: get(batch, attr: Optional[str] = 'gene_expr')
+   .. py:method:: get(batch=None, attr: Optional[str] = 'gene_expr')
 
       Get the data for a specific batch.
 
@@ -572,6 +677,8 @@ Classes
         - \-
       * - :py:obj:`read_folder <step.utils.dataset.ScDataset.read_folder>`
         - \-
+      * - :py:obj:`class_key <step.utils.dataset.ScDataset.class_key>`
+        - \-
 
 
    .. list-table:: Methods
@@ -586,21 +693,26 @@ Classes
    .. rubric:: Members
 
    .. py:attribute:: read_fields
-      :value: ()
+      :value: "('adata', 'log_transformed', 'logarithm_first', 'geneset', 'n_top_genes', 'layer_key',..."
 
       
 
    .. py:attribute:: recieve_fields
-      :value: ()
+      :value: "('gene_expr', 'adata', 'batch_label', '_batch_codes', 'layer_key', 'class_label', '_class_codes')"
 
       
 
    .. py:attribute:: process_fields
-      :value: ()
+      :value: "('adata', 'is_human', 'layer_key', 'batch_key', 'geneset', 'log_transformed', 'logarithm_first',..."
 
       
 
    .. py:attribute:: read_folder
+
+      
+
+   .. py:attribute:: class_key
+      :value: 'None'
 
       
 
@@ -693,6 +805,14 @@ Classes
         - \-
       * - :py:obj:`read_fields <step.utils.dataset.StDataset.read_fields>`
         - \-
+      * - :py:obj:`coord_keys <step.utils.dataset.StDataset.coord_keys>`
+        - \-
+      * - :py:obj:`rep <step.utils.dataset.StDataset.rep>`
+        - \-
+      * - :py:obj:`domains <step.utils.dataset.StDataset.domains>`
+        - \-
+      * - :py:obj:`mode <step.utils.dataset.StDataset.mode>`
+        - \-
 
 
    .. list-table:: Methods
@@ -715,7 +835,26 @@ Classes
       
 
    .. py:attribute:: read_fields
-      :value: ()
+      :value: "('adata', 'log_transformed', 'logarithm_first', 'geneset', 'n_top_genes', 'layer_key',..."
+
+      
+
+   .. py:attribute:: coord_keys
+      :value: "['array_row', 'array_col']"
+
+      
+
+   .. py:attribute:: rep
+      :value: 'None'
+
+      
+
+   .. py:attribute:: domains
+      :value: 'None'
+
+      
+
+   .. py:attribute:: mode
 
       
 
@@ -832,6 +971,18 @@ Classes
         - \-
       * - :py:obj:`recieve_fields <step.utils.dataset.CrossDataset.recieve_fields>`
         - \-
+      * - :py:obj:`st_batch_key <step.utils.dataset.CrossDataset.st_batch_key>`
+        - \-
+      * - :py:obj:`class_key <step.utils.dataset.CrossDataset.class_key>`
+        - \-
+      * - :py:obj:`coord_keys <step.utils.dataset.CrossDataset.coord_keys>`
+        - \-
+      * - :py:obj:`st_adata <step.utils.dataset.CrossDataset.st_adata>`
+        - \-
+      * - :py:obj:`rep <step.utils.dataset.CrossDataset.rep>`
+        - \-
+      * - :py:obj:`mode <step.utils.dataset.CrossDataset.mode>`
+        - \-
 
 
    .. list-table:: Methods
@@ -852,12 +1003,39 @@ Classes
    .. rubric:: Members
 
    .. py:attribute:: process_fields
-      :value: ()
+      :value: "('adata', 'is_human', 'layer_key', 'batch_key', 'geneset', 'log_transformed', 'logarithm_first',..."
 
       
 
    .. py:attribute:: recieve_fields
-      :value: ()
+      :value: "('gene_expr', 'adata', 'batch_label', '_batch_codes', 'layer_key', 'class_label', '_class_codes')"
+
+      
+
+   .. py:attribute:: st_batch_key
+      :value: 'None'
+
+      
+
+   .. py:attribute:: class_key
+
+      
+
+   .. py:attribute:: coord_keys
+      :value: "['array_row', 'array_col']"
+
+      
+
+   .. py:attribute:: st_adata
+
+      
+
+   .. py:attribute:: rep
+      :value: 'None'
+
+      
+
+   .. py:attribute:: mode
 
       
 
@@ -932,17 +1110,17 @@ Classes
 Attributes
 ----------
 .. py:data:: PROCESS_FIELDS
-   :value: ('adata', 'is_human', 'layer_key', 'batch_key', 'geneset', 'log_transformed', 'logarithm_first',...
+   :value: "('adata', 'is_human', 'layer_key', 'batch_key', 'geneset', 'log_transformed', 'logarithm_first',..."
 
    
 
 .. py:data:: READ_FIELDS
-   :value: ('adata', 'log_transformed', 'logarithm_first', 'geneset', 'n_top_genes', 'layer_key', 'batch_key')
+   :value: "('adata', 'log_transformed', 'logarithm_first', 'geneset', 'n_top_genes', 'layer_key', 'batch_key')"
 
    
 
 .. py:data:: RECIEVE_FIELDS
-   :value: ('gene_expr', 'adata', 'batch_label', '_batch_codes', 'layer_key')
+   :value: "('gene_expr', 'adata', 'batch_label', '_batch_codes', 'layer_key')"
 
    
 

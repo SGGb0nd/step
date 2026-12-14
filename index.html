@@ -1,18 +1,18 @@
 <!doctype html>
 <html class="no-js" lang="en" data-content_root="./">
-  <head><meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Installation" href="autoapi/index.html" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Installation" href="autoapi/index.html">
 
-    <link rel="shortcut icon" href="_static/dalle_step_favicon.webp"/><!-- Generated with Sphinx 7.3.7 and Furo 2024.01.29 -->
+    <link rel="shortcut icon" href="_static/dalle_step_favicon.webp"><!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
         <title>STEP documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=135e06be" />
-    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=77c81d60" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=36a5483c" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=77c81d60" />
     
     
@@ -20,8 +20,8 @@
 
 <style>
   body {
-    --color-code-background: #f8f8f8;
-  --color-code-foreground: black;
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
   
   }
   @media not print {
@@ -72,7 +72,7 @@
   <symbol id="svg-sun" viewBox="0 0 24 24">
     <title>Light mode</title>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
       <circle cx="12" cy="12" r="5"></circle>
       <line x1="12" y1="1" x2="12" y2="3"></line>
       <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -87,34 +87,73 @@
   <symbol id="svg-moon" viewBox="0 0 24 24">
     <title>Dark mode</title>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
     </svg>
   </symbol>
-  <symbol id="svg-sun-half" viewBox="0 0 24 24">
-    <title>Auto light/dark mode</title>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M13 12h5" />
-      <path d="M13 15h4" />
-      <path d="M13 18h1" />
-      <path d="M13 9h4" />
-      <path d="M13 6h1" />
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
     </svg>
   </symbol>
 </svg>
 
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
-<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
-<label class="overlay sidebar-overlay" for="__navigation">
-  <div class="visually-hidden">Hide navigation sidebar</div>
-</label>
-<label class="overlay toc-overlay" for="__toc">
-  <div class="visually-hidden">Hide table of contents sidebar</div>
-</label>
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
 
 
 
@@ -122,8 +161,7 @@
   <header class="mobile-header">
     <div class="header-left">
       <label class="nav-overlay-icon" for="__navigation">
-        <div class="visually-hidden">Toggle site navigation sidebar</div>
-        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
       </label>
     </div>
     <div class="header-center">
@@ -131,16 +169,15 @@
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
-        <button class="theme-toggle">
-          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
           <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
       <label class="toc-overlay-icon toc-header-icon" for="__toc">
-        <div class="visually-hidden">Toggle table of contents sidebar</div>
-        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
   </header>
@@ -148,7 +185,6 @@
     <div class="sidebar-container">
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="#">
-  
   
   <span class="sidebar-brand-text">STEP  documentation</span>
   
@@ -160,71 +196,30 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul>
 <li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">Installation</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#usage">Usage</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Usage</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="usages/entries.html">EntryPoints</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#usage">Usage</a><input aria-label="Toggle navigation of Usage" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="usages/entries.html">Entry Points &amp; Workflows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usages/results.html">Results Storage</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#tutorials">Tutorials</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of Tutorials</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#spatial-microarchitecture-tutorials">Spatial MicroArchitecture Tutorials</a><input aria-label="Toggle navigation of Spatial MicroArchitecture Tutorials" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html">Tutorial: CRC Visium HD microarchitecture analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html">Prostate Slide-seq V2 microarchitecture analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_merfish_hypothalamus_microarchitecture.html">Tutorial: Brain MicroArchitecture Discovery, Functional Modules, Sex Rewiring &amp; Cross-Animal Reproducibility (MERFISH Mouse Hypothalamus)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_starmap_plus_microarchitecture.html">Tutorial: Whole-Brain MicroArchitectures, LIANA+ Signaling, Panel-Aware Pathways &amp; Coherence Reprogramming (STARmap PLUS Mouse CNS)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_cross_platform_merfish_starmap_microarchitecture.html">Tutorial: Cross-Technology Brain MicroArchitecture Transfer, Specificity Control &amp; Pathway Concordance (MERFISH → STARmap PLUS)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#spatial-domains-representation-tutorials">Spatial Domains &amp; Representation Tutorials</a><input aria-label="Toggle navigation of Spatial Domains &amp; Representation Tutorials" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html">CRC Visium HD representation with STEP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html">Prostate Slide-seq V2 representation with STEP</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/DLFPC.html">Spatial domain identification on 10x Visium DLFPC data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/Human_Lymph_Node.html">Performing integrative analysis on scRNA-seq data and 10x Visium data of Human Lymph Node with STEP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/MERFISH.html">Reveal multiple level of biological heterogeneities in Mouse Hypothalamus by MERFISH-seq</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/scRNA-seq.html">Integrate Human Immune Cell datasets with STEP and generate batch-corrected embeddings and gene expressions.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/MERFISH.html">MERFISH hypothalamus: cell-state and spatial-domain analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/human_colorectal_cancer.html">Visium HD Human Colorectal Cancer (16 um) cell type clustering &amp; spatial domain identification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/mouse_small_intestine.html">Visium HD Mouse Small Intestine (8 um and 16 um) cell type clustering &amp; spatial domain identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/mouse_small_intestine.html">Visium HD mouse small intestine: cell-type clustering and spatial-domain identification at 8 um and 16 um</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/Human_Lymph_Node.html">Performing integrative analysis on scRNA-seq data and 10x Visium data of Human Lymph Node with STEP</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#api-reference">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="autoapi/step/index.html">step</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of step</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/step/functionality/index.html">step.functionality</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle navigation of step.functionality</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4 has-children"><a class="reference internal" href="autoapi/step/functionality/comps/index.html">step.functionality.comps</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><div class="visually-hidden">Toggle navigation of step.functionality.comps</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l5"><a class="reference internal" href="autoapi/step/functionality/comps/model_ops/index.html">step.functionality.comps.model_ops</a></li>
-<li class="toctree-l5"><a class="reference internal" href="autoapi/step/functionality/comps/trainer/index.html">step.functionality.comps.trainer</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/functionality/base/index.html">step.functionality.base</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/functionality/cross_funcmodel/index.html">step.functionality.cross_funcmodel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/functionality/sc_funcmodel/index.html">step.functionality.sc_funcmodel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/functionality/st_funcmodel/index.html">step.functionality.st_funcmodel</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/step/manager/index.html">step.manager</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><div class="visually-hidden">Toggle navigation of step.manager</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/manager/save/index.html">step.manager.save</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/step/models/index.html">step.models</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><div class="visually-hidden">Toggle navigation of step.models</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/clust/index.html">step.models.clust</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/deconv/index.html">step.models.deconv</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/distributions/index.html">step.models.distributions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/extension/index.html">step.models.extension</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/knn_map/index.html">step.models.knn_map</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/nnls/index.html">step.models.nnls</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/models/transcriptformer/index.html">step.models.transcriptformer</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/step/modules/index.html">step.modules</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><div class="visually-hidden">Toggle navigation of step.modules</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/modules/decoder/index.html">step.modules.decoder</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/modules/gnn/index.html">step.modules.gnn</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/modules/transformer/index.html">step.modules.transformer</a></li>
-</ul>
-</li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="autoapi/step/utils/index.html">step.utils</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><div class="visually-hidden">Toggle navigation of step.utils</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l4 has-children"><a class="reference internal" href="autoapi/step/utils/synthetics/index.html">step.utils.synthetics</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><div class="visually-hidden">Toggle navigation of step.utils.synthetics</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
-<li class="toctree-l5"><a class="reference internal" href="autoapi/step/utils/synthetics/pseudo_st/index.html">step.utils.synthetics.pseudo_st</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/utils/dataset/index.html">step.utils.dataset</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/utils/gbolt/index.html">step.utils.gbolt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/utils/metrics/index.html">step.utils.metrics</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/utils/misc/index.html">step.utils.misc</a></li>
-<li class="toctree-l4"><a class="reference internal" href="autoapi/step/utils/plotting/index.html">step.utils.plotting</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="autoapi/step/integration/index.html">step.integration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="autoapi/step/scmodel/index.html">step.scmodel</a></li>
-<li class="toctree-l3"><a class="reference internal" href="autoapi/step/stmodel/index.html">step.stmodel</a></li>
-</ul>
-</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="autoapi/index.html#api-reference">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
 </ul>
 </li>
 </ul>
@@ -246,44 +241,43 @@
           <span>Back to top</span>
         </a>
         <div class="content-icon-container">
-          <div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/SGGb0nd/step/edit/main/docs/index.rst" title="Edit this page">
-    <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-      <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
-      <line x1="13.5" y1="6.5" x2="17.5" y2="10.5" />
-    </svg>
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/SGGb0nd/step/blob/main/docs/index.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/SGGb0nd/step/edit/main/docs/index.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
 </div><div class="theme-toggle-container theme-toggle-content">
-            <button class="theme-toggle">
-              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
-              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
               <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
           <label class="toc-overlay-icon toc-content-icon" for="__toc">
-            <div class="visually-hidden">Toggle table of contents sidebar</div>
-            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
-        <article role="main">
+        <article role="main" id="furo-main-content">
           <section id="welcome-to-step-s-documentation">
 <h1>Welcome to STEP’s documentation!<a class="headerlink" href="#welcome-to-step-s-documentation" title="Link to this heading">¶</a></h1>
-<img alt="" class="align-center" src="https://docs.3s540lab.cloud/images/STEP_fig_1a.webp" />
+<img alt="STEP Spatial MicroArchitecture workflow overview" class="align-center" src="_images/STEP_fig_1a.webp" />
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>STEP, an acronym for Spatial Transcriptomics Embedding Procedure,
-is a foundation deep learning/AI architecture for the analysis of spatially resolved transcriptomics (SRT) data,
-and is also compatible with scRNA-seq data.
-STEP roots on the precise captures of three major varitions occured in the SRT (and scRNA-seq) data:
-Transcriptional Variations, Batch Variations and Spatial Variations with the correponding modular designs:
-Backbone model: a Transformer based model togther with gene module seqeunce mapping;
-Batch-effect model: A pair of inverse transformations utilizing the batch-embedding conception for the decoupled batch-effect elimination;
-Spatial model: a GCN-based spatial filter/smoother working on the extracted embedding from the Backbone model, different from the usage of GCN in other methods as a feature extractor.
-Thus, with the proper combinations of these models, STEP introduces a unified approach to systematically process and analyze single or multiple samples of SRT data, disregarding location relationships between sections (meaning both contiguous and non-contiguous sections), to reveal multi-scale bilogical heterogeneities (cell types and spatial domains) in multi-resolution SRT data.
-Furthermore, STEP can also conduct integrative analysis on scRNA-seq and SRT data.</p>
+<p><strong>STEP</strong> (<em>Spatial Transcriptomics Embedding Procedure</em>) is a deep learning framework for discovering <strong>Spatially Structured MicroArchitectures (MAs)</strong>, quantifying <strong>per-cell spatial coherence</strong>, and identifying <strong>multi-section spatial domains</strong> across spatially resolved transcriptomics (SRT) platforms.</p>
+<p>STEP disentangles three core sources of variation in SRT data—<strong>Transcriptional Variations</strong>, <strong>Batch Variations</strong>, and <strong>Spatial Variations</strong>—through three coordinated modules:</p>
+<ul class="simple">
+<li><p><strong>Backbone model</strong>: a Transformer-based gene-module encoder learning batch-invariant <strong>cell-intrinsic embeddings</strong> (<code class="docutils literal notranslate"><span class="pre">X_unsmoothed</span></code>).</p></li>
+<li><p><strong>Batch-effect model</strong>: a pair of inverse batch-embedding transformations for decoupled cross-section and cross-sample batch alignment.</p></li>
+<li><p><strong>Spatial model</strong>: a GCN-based spatial filter/smoother operating directly on the backbone embedding to produce <strong>spatially aggregated embeddings</strong> (<code class="docutils literal notranslate"><span class="pre">X_smoothed</span></code>).</p></li>
+</ul>
+<p>Comparing each cell’s <strong>intrinsic embedding</strong> against its <strong>spatially aggregated embedding</strong> yields a continuous <strong>spatial coherence</strong> score. Low-coherence cells pinpoint local tissue interfaces and heterogeneous cellular niches; constructing local cell-type neighborhood graphs around these focal anchors and clustering them with <strong>Weisfeiler-Lehman (WL) graph kernels</strong> reveals recurring <strong>Spatial MicroArchitectures (MAs)</strong> that generalize across biological replicates, tissue sections, and spatial transcriptomics technologies (Visium HD, Slide-seq V2, MERFISH, STARmap PLUS, Stereo-seq, and Visium).</p>
+<img alt="STEP model architecture" class="align-center" src="_images/STEP_fig_1b.webp" />
 </section>
 <section id="contents">
 <h2>Contents:<a class="headerlink" href="#contents" title="Link to this heading">¶</a></h2>
@@ -291,24 +285,101 @@ Furthermore, STEP can also conduct integrative analysis on scRNA-seq and SRT dat
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="autoapi/index.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#usage">Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usages/entries.html">EntryPoints</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#step-scmodel">1. <code class="docutils literal notranslate"><span class="pre">step.scModel</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#step-stmodel">2. <code class="docutils literal notranslate"><span class="pre">step.stModel</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#step-crossmodel">3. <code class="docutils literal notranslate"><span class="pre">step.crossModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="usages/entries.html">Entry Points &amp; Workflows</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#dual-embeddings-spatial-domains-step-stmodel">1. Dual Embeddings &amp; Spatial Domains (<code class="docutils literal notranslate"><span class="pre">step.stModel</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#spatial-microarchitecture-discovery-step-models-niche-microarc">2. Spatial MicroArchitecture Discovery (<code class="docutils literal notranslate"><span class="pre">step.models.niche.MicroArc</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/entries.html#reference-guided-spot-deconvolution-step-crossmodel">3. Reference-Guided Spot Deconvolution (<code class="docutils literal notranslate"><span class="pre">step.crossModel</span></code>)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="usages/results.html">Results Storage</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="usages/results.html#running-artifacts">Running artifacts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="usages/results.html#saving-and-loading-artifacts">Saving and loading artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/results.html#dual-embedding-spatial-coherence-outputs">Dual Embedding &amp; Spatial Coherence Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/results.html#spatial-microarchitecture-microarc-outputs">Spatial MicroArchitecture (<code class="docutils literal notranslate"><span class="pre">MicroArc</span></code>) Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/results.html#spatial-domain-identification-outputs">Spatial Domain Identification Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/results.html#reference-guided-deconvolution-imputation-outputs">Reference-Guided Deconvolution &amp; Imputation Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usages/results.html#saving-and-loading-artifacts">Saving and Loading Artifacts</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#tutorials">Tutorials</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#spatial-microarchitecture-tutorials">Spatial MicroArchitecture Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html">Tutorial: CRC Visium HD microarchitecture analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#1.-Import-analysis-dependencies">1. Import analysis dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#2.-Load-STEP-outputs-and-expression-data">2. Load STEP outputs and expression data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#3.-Build-and-cluster-low-coherence-local-graphs">3. Build and cluster low-coherence local graphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#4.-Inspect-and-visualize-the-MA-classes">4. Inspect and visualize the MA classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#5.-Map-MA-assignments-back-to-tissue-space">5. Map MA assignments back to tissue space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#6.-Nominal-ligand-receptor-analysis-across-CRC-microarchitectures">6. Nominal ligand-receptor analysis across CRC microarchitectures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_microarchitecture.html#7.-BH-FDR-post-processing-for-revised-CRC-figures">7. BH-FDR post-processing for revised CRC figures</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html">Prostate Slide-seq V2 microarchitecture analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html#Setup">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html#Restore-the-five-prostate-microarchitectures">Restore the five prostate microarchitectures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html#Graph-kernel-structure">Graph-kernel structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html#Average-cell-type-organization">Average cell-type organization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_microarchitecture.html#Ligand-receptor-programs-across-the-five-microarchitectures">Ligand-receptor programs across the five microarchitectures</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_merfish_hypothalamus_microarchitecture.html">Tutorial: Brain MicroArchitecture Discovery, Functional Modules, Sex Rewiring &amp; Cross-Animal Reproducibility (MERFISH Mouse Hypothalamus)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_merfish_hypothalamus_microarchitecture.html#What-this-tutorial-covers">What this tutorial covers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_merfish_hypothalamus_microarchitecture.html#Biological-Takeaway-—-Hypothalamic-Positive-Controls">Biological Takeaway — Hypothalamic Positive Controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_merfish_hypothalamus_microarchitecture.html#Biological-Takeaway-—-Functional-Conservation-with-Sex-Specific-Within-MA-Rewiring-&amp;-Coherence-Reprogramming">Biological Takeaway — Functional Conservation with Sex-Specific Within-MA Rewiring &amp; Coherence Reprogramming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_starmap_plus_microarchitecture.html">Tutorial: Whole-Brain MicroArchitectures, LIANA+ Signaling, Panel-Aware Pathways &amp; Coherence Reprogramming (STARmap PLUS Mouse CNS)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_starmap_plus_microarchitecture.html#What-this-tutorial-covers">What this tutorial covers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_starmap_plus_microarchitecture.html#Biological-Takeaway-—-Whole-Brain-Positive-Controls">Biological Takeaway — Whole-Brain Positive Controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_starmap_plus_microarchitecture.html#Biological-Takeaway-—-Signaling,-Pathways-&amp;-Coherence-Reprogramming-Across-the-Whole-Mouse-Brain">Biological Takeaway — Signaling, Pathways &amp; Coherence Reprogramming Across the Whole Mouse Brain</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/brain_cross_platform_merfish_starmap_microarchitecture.html">Tutorial: Cross-Technology Brain MicroArchitecture Transfer, Specificity Control &amp; Pathway Concordance (MERFISH → STARmap PLUS)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_cross_platform_merfish_starmap_microarchitecture.html#What-this-tutorial-covers">What this tutorial covers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_cross_platform_merfish_starmap_microarchitecture.html#Biological-Takeaway-—-Coronal-MicroArchitecture-Positive-Controls">Biological Takeaway — Coronal MicroArchitecture Positive Controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/brain_cross_platform_merfish_starmap_microarchitecture.html#Biological-Takeaway-—-Specificity-Control-&amp;-Cross-Technology-Conservation">Biological Takeaway — Specificity Control &amp; Cross-Technology Conservation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#spatial-domains-representation-tutorials">Spatial Domains &amp; Representation Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html">CRC Visium HD representation with STEP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html#Setup">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html#Load-the-five-Visium-HD-sections">Load the five Visium HD sections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html#Train-STEP-and-identify-spatial-domains">Train STEP and identify spatial domains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html#Cell-intrinsic-representation-and-spatial-coherence">Cell-intrinsic representation and spatial coherence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/crc_visium_hd_representation.html#Save-the-fitted-representation">Save the fitted representation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html">Prostate Slide-seq V2 representation with STEP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Setup">Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Model-settings">Model settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Load-sections-and-cell-type-annotations">Load sections and cell-type annotations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Train-STEP-and-identify-spatial-domains">Train STEP and identify spatial domains</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Compare-cell-intrinsic-and-spatial-representations">Compare cell-intrinsic and spatial representations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Spatial-coherence-and-domain-labels">Spatial coherence and domain labels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/prostate_slideseq_v2_representation.html#Save-the-fitted-representation">Save the fitted representation</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/DLFPC.html">Spatial domain identification on 10x Visium DLFPC data</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="notebooks/DLFPC.html#151673-single-section-without-using-variational">151673 single section without using variational</a></li>
 <li class="toctree-l3"><a class="reference internal" href="notebooks/DLFPC.html#151673-single-section-with-using-variational">151673 single section with using variational</a></li>
 <li class="toctree-l3"><a class="reference internal" href="notebooks/DLFPC.html#151673-to-151676-together">151673 to 151676 together</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/MERFISH.html">MERFISH hypothalamus: cell-state and spatial-domain analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#Cell-state-representation">Cell-state representation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#Spatial-domain-identification-by-smoothing-the-cell-state-representation">Spatial-domain identification by smoothing the cell-state representation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#End-to-end-spatial-domain-identification">End-to-end spatial-domain identification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/human_colorectal_cancer.html">Visium HD Human Colorectal Cancer (16 um) cell type clustering &amp; spatial domain identification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/human_colorectal_cancer.html#16-um-bin-size:-cell-type-clustering">16 um bin size: cell type clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/human_colorectal_cancer.html#16-um-bin-size:-spatial-domain-identification">16 um bin size: spatial domain identification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/mouse_small_intestine.html">Visium HD mouse small intestine: cell-type clustering and spatial-domain identification at 8 um and 16 um</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#16-um-bin-size:-Cell-type-clustering">16 um bin size: Cell type clustering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#8-um-bin-size:-Spatial-domain-identification">8 um bin size: Spatial domain identification</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#8-um-bin-size:-Cell-type-clustering">8 um bin size: Cell type clustering</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/Human_Lymph_Node.html">Performing integrative analysis on scRNA-seq data and 10x Visium data of Human Lymph Node with STEP</a><ul>
@@ -320,32 +391,9 @@ Furthermore, STEP can also conduct integrative analysis on scRNA-seq and SRT dat
 <li class="toctree-l3"><a class="reference internal" href="notebooks/Human_Lymph_Node.html#Cell-type-deconvolution-with-obtained-embedding">Cell-type deconvolution with obtained embedding</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/MERFISH.html">Reveal multiple level of biological heterogeneities in Mouse Hypothalamus by MERFISH-seq</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#Cell-state-level-heterogeneity">Cell state level heterogeneity</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#Spatial-domain-level-heterogeneity-by-spatially-smoothing-the-embedding-in-cell-state-level">Spatial domain level heterogeneity by spatially smoothing the embedding in cell state level</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/MERFISH.html#E2E-mode-for-direct-spatial-domain-identification">E2E mode for direct spatial domain identification</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/scRNA-seq.html">Integrate Human Immune Cell datasets with STEP and generate batch-corrected embeddings and gene expressions.</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/human_colorectal_cancer.html">Visium HD Human Colorectal Cancer (16 um) cell type clustering &amp; spatial domain identification</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/human_colorectal_cancer.html#16-um-bin-size:-cell-type-clustering">16 um bin size: cell type clustering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/human_colorectal_cancer.html#16-um-bin-size:-spatial-domain-identification">16 um bin size: spatial domain identification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/mouse_small_intestine.html">Visium HD Mouse Small Intestine (8 um and 16 um) cell type clustering &amp; spatial domain identification</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#16-um-bin-size:-Cell-type-clustering">16 um bin size: Cell type clustering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#8-um-bin-size:-Spatial-domain-identification">8 um bin size: Spatial domain identification</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/mouse_small_intestine.html#8-um-bin-size:-Cell-type-clustering">8 um bin size: Cell type clustering</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#api-reference">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="autoapi/step/index.html">step</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="autoapi/step/index.html#subpackages">Subpackages</a></li>
-<li class="toctree-l3"><a class="reference internal" href="autoapi/step/index.html#submodules">Submodules</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="autoapi/index.html#api-reference">API Reference</a><ul class="simple">
 </ul>
 </li>
 </ul>
@@ -413,13 +461,11 @@ Furthermore, STEP can also conduct integrative analysis on scRNA-seq and SRT dat
     </aside>
   </div>
 </div><script src="_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="_static/doctools.js?v=9a2dae69"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="_static/scripts/furo.js?v=32e29ea5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=a06671a6"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     </body>
 </html>

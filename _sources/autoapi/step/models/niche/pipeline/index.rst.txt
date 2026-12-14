@@ -1,0 +1,234 @@
+
+step.models.niche.pipeline
+==========================
+
+.. py:module:: step.models.niche.pipeline
+
+
+Overview
+--------
+
+.. list-table:: Classes
+   :header-rows: 0
+   :widths: auto
+   :class: summarytable
+
+   * - :py:obj:`MicroArc <step.models.niche.pipeline.MicroArc>`
+     - Initialize MicroArchitecture with metadata and parameters
+
+
+
+
+Classes
+-------
+
+.. py:class:: MicroArc(metadata: pandas.DataFrame, label_col: str, batch_col: str, spatial_cols: tuple = ('x', 'y'), coherence_col: str = 'cosine', coherence_threshold: float = 0.4, radius: float = 100, edge_threshold: float = None, n_clusters: int = 5, n_iter: int = 5)
+
+   
+   Initialize MicroArchitecture with metadata and parameters
+
+
+   .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`metadata <step.models.niche.pipeline.MicroArc.metadata>`
+        - \-
+      * - :py:obj:`label_col <step.models.niche.pipeline.MicroArc.label_col>`
+        - \-
+      * - :py:obj:`batch_col <step.models.niche.pipeline.MicroArc.batch_col>`
+        - \-
+      * - :py:obj:`coherence_col <step.models.niche.pipeline.MicroArc.coherence_col>`
+        - \-
+      * - :py:obj:`coherence_threshold <step.models.niche.pipeline.MicroArc.coherence_threshold>`
+        - \-
+      * - :py:obj:`radius <step.models.niche.pipeline.MicroArc.radius>`
+        - \-
+      * - :py:obj:`edge_threshold <step.models.niche.pipeline.MicroArc.edge_threshold>`
+        - \-
+      * - :py:obj:`n_clusters <step.models.niche.pipeline.MicroArc.n_clusters>`
+        - \-
+      * - :py:obj:`n_iter <step.models.niche.pipeline.MicroArc.n_iter>`
+        - \-
+      * - :py:obj:`graphs <step.models.niche.pipeline.MicroArc.graphs>`
+        - \-
+      * - :py:obj:`center_indices <step.models.niche.pipeline.MicroArc.center_indices>`
+        - \-
+      * - :py:obj:`neighbor_indices <step.models.niche.pipeline.MicroArc.neighbor_indices>`
+        - \-
+      * - :py:obj:`clusters <step.models.niche.pipeline.MicroArc.clusters>`
+        - \-
+      * - :py:obj:`kernel_matrix <step.models.niche.pipeline.MicroArc.kernel_matrix>`
+        - \-
+      * - :py:obj:`global_positions <step.models.niche.pipeline.MicroArc.global_positions>`
+        - \-
+
+
+   .. list-table:: Methods
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`restore_from_metadata <step.models.niche.pipeline.MicroArc.restore_from_metadata>`\ (metadata, center_pattern_key, \*\*kwargs)
+        - :summarylabel:`class` Restore MicroArchitecture object from metadata
+      * - :py:obj:`create_graphs <step.models.niche.pipeline.MicroArc.create_graphs>`\ (query)
+        - Create niche graphs from query indices
+      * - :py:obj:`compute_kernel_matrix <step.models.niche.pipeline.MicroArc.compute_kernel_matrix>`\ (save)
+        - \-
+      * - :py:obj:`compute_kernel_and_cluster <step.models.niche.pipeline.MicroArc.compute_kernel_and_cluster>`\ (method, save_kernel_matrix, \*\*kwargs)
+        - Compute graph kernel and perform clustering
+      * - :py:obj:`analyze_patterns <step.models.niche.pipeline.MicroArc.analyze_patterns>`\ (enrichment_threshold, specificity_threshold)
+        - Analyze patterns in clusters
+      * - :py:obj:`get_graph <step.models.niche.pipeline.MicroArc.get_graph>`\ (idx)
+        - Get graph and associated data by index
+      * - :py:obj:`get_average_pattern <step.models.niche.pipeline.MicroArc.get_average_pattern>`\ (pattern_idx, batch_key, use_frequency, min_edge_count, ax, node_size_range, edge_width_range, k, edge_curve, return_summary, cmap, return_fig)
+        - Analyze average cell type composition and connections in a pattern
+      * - :py:obj:`plot_patterns <step.models.niche.pipeline.MicroArc.plot_patterns>`\ (cluster_stats, show_edges, figsize_multiplier, min_edge_count, use_frequency, \*\*kwargs)
+        - Visualize patterns with emphasis on sharing between slices.
+      * - :py:obj:`plot_spatial_pattern_distribution <step.models.niche.pipeline.MicroArc.plot_spatial_pattern_distribution>`\ (metadata, background_cells, background_label, batch_key)
+        - Plot spatial distribution of self.patterns in original tumor space.
+
+
+   .. rubric:: Members
+
+   .. py:attribute:: metadata
+
+      
+
+   .. py:attribute:: label_col
+
+      
+
+   .. py:attribute:: batch_col
+
+      
+
+   .. py:attribute:: coherence_col
+      :value: "'cosine'"
+
+      
+
+   .. py:attribute:: coherence_threshold
+      :value: '0.4'
+
+      
+
+   .. py:attribute:: radius
+      :value: '100'
+
+      
+
+   .. py:attribute:: edge_threshold
+
+      
+
+   .. py:attribute:: n_clusters
+      :value: '5'
+
+      
+
+   .. py:attribute:: n_iter
+      :value: '5'
+
+      
+
+   .. py:attribute:: graphs
+      :value: '[]'
+
+      
+
+   .. py:attribute:: center_indices
+      :value: '[]'
+
+      
+
+   .. py:attribute:: neighbor_indices
+      :value: '[]'
+
+      
+
+   .. py:attribute:: clusters
+      :value: 'None'
+
+      
+
+   .. py:attribute:: kernel_matrix
+      :value: 'None'
+
+      
+
+   .. py:attribute:: global_positions
+
+      
+
+   .. py:method:: restore_from_metadata(metadata: pandas.DataFrame, center_pattern_key: str, **kwargs)
+      :classmethod:
+
+      Restore MicroArchitecture object from metadata
+
+
+   .. py:method:: create_graphs(query: pandas.Index)
+
+      Create niche graphs from query indices
+
+
+   .. py:method:: compute_kernel_matrix(save: bool = False)
+
+
+   .. py:method:: compute_kernel_and_cluster(method: Literal['full', 'approx'] = 'full', save_kernel_matrix: bool = False, **kwargs)
+
+      Compute graph kernel and perform clustering
+
+
+   .. py:method:: analyze_patterns(enrichment_threshold=2.0, specificity_threshold=0.8)
+
+      Analyze patterns in clusters
+
+
+   .. py:method:: get_graph(idx)
+
+      Get graph and associated data by index
+
+
+   .. py:method:: get_average_pattern(pattern_idx: int, batch_key: str = None, use_frequency: bool = True, min_edge_count: int = 1, ax: matplotlib.pyplot.Axes = None, node_size_range: tuple = (50, 500), edge_width_range: tuple = (2, 10), k: float = None, edge_curve: float = 0.2, return_summary: bool = False, cmap: List[str] | None = None, return_fig: bool = False)
+
+      Analyze average cell type composition and connections in a pattern
+
+      Parameters:
+      -----------
+      pattern_idx : int
+          Pattern/cluster index to analyze
+      batch_key : str
+          If provided, only analyze cells from this batch
+      use_frequency : bool
+          Whether to use frequencies (True) or counts (False)
+      min_edge_count : int
+          Minimum number of edges to show in network plot
+      ax : plt.Axes
+          Axes to plot on
+      node_size_range : tuple
+          (min, max) sizes for nodes
+      edge_width_range : tuple
+          (min, max) widths for edges
+      k : float
+          Spring layout parameter, larger k means more spread out
+
+
+   .. py:method:: plot_patterns(cluster_stats: pandas.DataFrame | None = None, show_edges=False, figsize_multiplier=(24, 4), min_edge_count: int = 1, use_frequency: bool = True, **kwargs)
+
+      Visualize patterns with emphasis on sharing between slices.
+
+
+   .. py:method:: plot_spatial_pattern_distribution(metadata, background_cells, background_label='Background', batch_key=None)
+
+      Plot spatial distribution of self.patterns in original tumor space.
+
+
+
+
+
+
+

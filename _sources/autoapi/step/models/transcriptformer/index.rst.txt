@@ -19,6 +19,8 @@ Overview
      - Readout module for the TranscriptFormer model.
    * - :py:obj:`GeneModuler <step.models.transcriptformer.GeneModuler>`
      - GeneModuler takes gene expression as input and outputs gene modules.
+   * - :py:obj:`PositionalEncoding <step.models.transcriptformer.PositionalEncoding>`
+     - \-
    * - :py:obj:`TranscriptFormer <step.models.transcriptformer.TranscriptFormer>`
      - TranscriptFormer is a gene expression model based on the Transformer architecture.
 
@@ -65,6 +67,22 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`input_dim <step.models.transcriptformer.Linear2D.input_dim>`
+        - \-
+      * - :py:obj:`hidden_dim <step.models.transcriptformer.Linear2D.hidden_dim>`
+        - \-
+      * - :py:obj:`n_modules <step.models.transcriptformer.Linear2D.n_modules>`
+        - \-
+      * - :py:obj:`weights <step.models.transcriptformer.Linear2D.weights>`
+        - \-
+      * - :py:obj:`bias <step.models.transcriptformer.Linear2D.bias>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -76,6 +94,27 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: input_dim
+
+      
+
+   .. py:attribute:: hidden_dim
+
+      
+
+   .. py:attribute:: n_modules
+
+      
+
+   .. py:attribute:: weights
+
+      
+
+   .. py:attribute:: bias
+      :value: 'None'
+
+      
 
    .. py:method:: forward(x)
 
@@ -130,6 +169,16 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`net <step.models.transcriptformer.Readout.net>`
+        - \-
+      * - :py:obj:`variational <step.models.transcriptformer.Readout.variational>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -145,6 +194,15 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: net
+
+      
+
+   .. py:attribute:: variational
+      :value: 'True'
+
+      
 
    .. py:method:: forward(x)
 
@@ -218,6 +276,22 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`input_dim <step.models.transcriptformer.GeneModuler.input_dim>`
+        - \-
+      * - :py:obj:`hidden_dim <step.models.transcriptformer.GeneModuler.hidden_dim>`
+        - \-
+      * - :py:obj:`n_modules <step.models.transcriptformer.GeneModuler.n_modules>`
+        - \-
+      * - :py:obj:`layernorm <step.models.transcriptformer.GeneModuler.layernorm>`
+        - \-
+      * - :py:obj:`extractor <step.models.transcriptformer.GeneModuler.extractor>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -234,6 +308,29 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: input_dim
+      :value: '2000'
+
+      
+
+   .. py:attribute:: hidden_dim
+      :value: '8'
+
+      
+
+   .. py:attribute:: n_modules
+      :value: '16'
+
+      
+
+   .. py:attribute:: layernorm
+
+      
+
+   .. py:attribute:: extractor
+
+      
+
    .. py:method:: forward(x, batch=None)
 
 
@@ -245,7 +342,31 @@ Classes
 
 
 
-.. py:class:: TranscriptFormer(decoder_type='zinb', use_pe=True, use_smooth=False, use_skip=False, input_dim=2000, module_dim=30, decoder_input_dim=None, hidden_dim=256, n_modules=16, nhead=8, n_enc_layer=3, dec_norm='batch', variational=True, smoother='GCN', n_glayers=3, dec_hidden_dim=None, n_dec_hid_layers: int = 1, edge_clip=2, use_l_scale: bool = False, num_batches: int = 1, activation: Literal[softplus, softmax] | None = None)
+.. py:class:: PositionalEncoding(d_model, max_len=5000)
+
+   Bases: :py:obj:`torch.nn.Module`
+
+
+   .. rubric:: Overview
+
+
+   .. list-table:: Methods
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`forward <step.models.transcriptformer.PositionalEncoding.forward>`\ (x)
+        - \-
+
+
+   .. rubric:: Members
+
+   .. py:method:: forward(x)
+
+
+
+
+.. py:class:: TranscriptFormer(decoder_type='zinb', use_pe=True, use_smooth=False, use_skip=False, input_dim=2000, module_dim=30, decoder_input_dim=None, hidden_dim=256, n_modules=16, nhead=8, n_enc_layer=3, dec_norm='batch', variational=True, smoother='GCN', n_glayers=3, dec_hidden_dim=None, n_dec_hid_layers: int = 1, edge_clip=2, use_l_scale: bool = False, num_batches: int = 1, activation: Literal['softplus', 'softmax'] | None = None)
 
    Bases: :py:obj:`torch.nn.Module`
 
@@ -397,6 +518,38 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`input_dim <step.models.transcriptformer.TranscriptFormer.input_dim>`
+        - \-
+      * - :py:obj:`module_dim <step.models.transcriptformer.TranscriptFormer.module_dim>`
+        - \-
+      * - :py:obj:`hidden_dim <step.models.transcriptformer.TranscriptFormer.hidden_dim>`
+        - \-
+      * - :py:obj:`n_modules <step.models.transcriptformer.TranscriptFormer.n_modules>`
+        - \-
+      * - :py:obj:`moduler <step.models.transcriptformer.TranscriptFormer.moduler>`
+        - \-
+      * - :py:obj:`expand <step.models.transcriptformer.TranscriptFormer.expand>`
+        - \-
+      * - :py:obj:`readout <step.models.transcriptformer.TranscriptFormer.readout>`
+        - \-
+      * - :py:obj:`cls_token <step.models.transcriptformer.TranscriptFormer.cls_token>`
+        - \-
+      * - :py:obj:`decoder <step.models.transcriptformer.TranscriptFormer.decoder>`
+        - \-
+      * - :py:obj:`decoder_type <step.models.transcriptformer.TranscriptFormer.decoder_type>`
+        - \-
+      * - :py:obj:`smoother_type <step.models.transcriptformer.TranscriptFormer.smoother_type>`
+        - \-
+      * - :py:obj:`args <step.models.transcriptformer.TranscriptFormer.args>`
+        - \-
+      * - :py:obj:`gargs <step.models.transcriptformer.TranscriptFormer.gargs>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -407,19 +560,19 @@ Classes
         - \-
       * - :py:obj:`init_smoother_with_builtin <step.models.transcriptformer.TranscriptFormer.init_smoother_with_builtin>`\ ()
         - \-
-      * - :py:obj:`init_smoother <step.models.transcriptformer.TranscriptFormer.init_smoother>`\ (n_glayers)
-        - \-
       * - :py:obj:`local_smooth <step.models.transcriptformer.TranscriptFormer.local_smooth>`\ (h, g)
         - Local smoothing function.
       * - :py:obj:`encode_ts <step.models.transcriptformer.TranscriptFormer.encode_ts>`\ (x, batch_rep)
         - Encode the input tensor with only the transformer.
       * - :py:obj:`readout_ <step.models.transcriptformer.TranscriptFormer.readout_>`\ (cls_rep)
         - Readout function.
-      * - :py:obj:`encode <step.models.transcriptformer.TranscriptFormer.encode>`\ (x, bacth_rep)
+      * - :py:obj:`encode <step.models.transcriptformer.TranscriptFormer.encode>`\ (x, batch_rep)
         - Encode the input tensor with the transformer and the readout function.
       * - :py:obj:`decode_ts <step.models.transcriptformer.TranscriptFormer.decode_ts>`\ (rep_ts, x_gd, batch_rep)
         - Decoding process starting from the non-standardized representation.
       * - :py:obj:`decode <step.models.transcriptformer.TranscriptFormer.decode>`\ (cls_rep, x_gd, batch_rep)
+        - \-
+      * - :py:obj:`blocks_forward <step.models.transcriptformer.TranscriptFormer.blocks_forward>`\ (blocks, h)
         - \-
       * - :py:obj:`forward <step.models.transcriptformer.TranscriptFormer.forward>`\ (x)
         - \-
@@ -429,13 +582,68 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: input_dim
+      :value: '2000'
+
+      
+
+   .. py:attribute:: module_dim
+      :value: '30'
+
+      
+
+   .. py:attribute:: hidden_dim
+      :value: '256'
+
+      
+
+   .. py:attribute:: n_modules
+      :value: '16'
+
+      
+
+   .. py:attribute:: moduler
+
+      
+
+   .. py:attribute:: expand
+
+      
+
+   .. py:attribute:: readout
+
+      
+
+   .. py:attribute:: cls_token
+
+      
+
+   .. py:attribute:: decoder
+
+      
+
+   .. py:attribute:: decoder_type
+      :value: "'zinb'"
+
+      
+
+   .. py:attribute:: smoother_type
+      :value: "'GCN'"
+
+      
+
+   .. py:attribute:: args
+
+      
+
+   .. py:attribute:: gargs
+
+      
+
    .. py:method:: get_px_r(batch_label)
 
 
    .. py:method:: init_smoother_with_builtin()
-
-
-   .. py:method:: init_smoother(n_glayers=None)
 
 
    .. py:method:: local_smooth(h, g: Optional[dgl.DGLGraph] = None)
@@ -472,7 +680,7 @@ Classes
       :rtype: torch.Tensor
 
 
-   .. py:method:: encode(x, bacth_rep=None) -> torch.Tensor
+   .. py:method:: encode(x, batch_rep=None) -> torch.Tensor
 
       Encode the input tensor with the transformer and the readout function.
 
@@ -498,6 +706,9 @@ Classes
 
 
    .. py:method:: decode(cls_rep, x_gd, batch_rep=None)
+
+
+   .. py:method:: blocks_forward(blocks, h)
 
 
    .. py:method:: forward(x)

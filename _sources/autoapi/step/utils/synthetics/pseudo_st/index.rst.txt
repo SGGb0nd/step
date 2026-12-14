@@ -112,6 +112,24 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`adata_sc <step.utils.synthetics.pseudo_st.PseudoST.adata_sc>`
+        - \-
+      * - :py:obj:`ct_key <step.utils.synthetics.pseudo_st.PseudoST.ct_key>`
+        - \-
+      * - :py:obj:`k_hop <step.utils.synthetics.pseudo_st.PseudoST.k_hop>`
+        - \-
+      * - :py:obj:`cts <step.utils.synthetics.pseudo_st.PseudoST.cts>`
+        - \-
+      * - :py:obj:`layer_key <step.utils.synthetics.pseudo_st.PseudoST.layer_key>`
+        - \-
+      * - :py:obj:`adata_st <step.utils.synthetics.pseudo_st.PseudoST.adata_st>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -125,6 +143,33 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: adata_sc
+
+      
+
+   .. py:attribute:: ct_key
+      :value: "'cell_type'"
+
+      
+
+   .. py:attribute:: k_hop
+      :value: '3'
+
+      
+
+   .. py:attribute:: cts
+
+      
+
+   .. py:attribute:: layer_key
+      :value: "'counts'"
+
+      
+
+   .. py:attribute:: adata_st
+
+      
 
    .. py:method:: simulate(domain_key: str, mean_prop=0.75, min_cells: int = 2, max_cells: int = 7, max_num_major_types: int = 2, max_rank: Union[int, float] = 0.5, prop_key='ct_composition', abund_key='ct_abundance', sub_domain_key=None, max_num_major_subtypes=4)
 

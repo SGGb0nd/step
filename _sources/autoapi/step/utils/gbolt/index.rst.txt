@@ -35,6 +35,16 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`n_graphs <step.utils.gbolt.MultiGraphsAllNodesSampler.n_graphs>`
+        - \-
+      * - :py:obj:`split_ratio <step.utils.gbolt.MultiGraphsAllNodesSampler.split_ratio>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -46,6 +56,16 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: n_graphs
+      :value: '2'
+
+      
+
+   .. py:attribute:: split_ratio
+      :value: '1.0'
+
+      
 
    .. py:method:: node_sampler(g)
 

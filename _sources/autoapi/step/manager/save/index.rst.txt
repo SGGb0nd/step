@@ -52,6 +52,18 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`class_name <step.manager.save.Saver.class_name>`
+        - \-
+      * - :py:obj:`path <step.manager.save.Saver.path>`
+        - \-
+      * - :py:obj:`save_adata <step.manager.save.Saver.save_adata>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -65,6 +77,20 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: class_name
+
+      
+
+   .. py:attribute:: path
+      :value: "'.'"
+
+      
+
+   .. py:attribute:: save_adata
+      :value: 'False'
+
+      
 
    .. py:method:: save(funcmodel: step.functionality.base.FunctionalBase, adata: anndata.AnnData, dataset: step.utils.dataset.BaseDataset)
 

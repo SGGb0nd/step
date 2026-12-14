@@ -5,6 +5,15 @@ step.models
 .. py:module:: step.models
 
 
+Subpackages
+-----------
+.. toctree::
+   :titlesonly:
+   :maxdepth: 3
+
+   niche/index.rst
+
+
 Submodules
 ----------
 .. toctree::

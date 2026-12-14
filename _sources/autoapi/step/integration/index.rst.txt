@@ -91,6 +91,14 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`dataset <step.integration.crossModel.dataset>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -114,6 +122,10 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: dataset
+
+      
 
    .. py:method:: cluster(st_adata: Optional[anndata.AnnData] = None, n_clusters=3, use_rep='X_smoothed', key_added='domain', method='kmeans')
 

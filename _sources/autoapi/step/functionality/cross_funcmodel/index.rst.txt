@@ -95,6 +95,22 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`need_anchor <step.functionality.cross_funcmodel.CrossModalityNrmls.need_anchor>`
+        - \-
+      * - :py:obj:`mixer <step.functionality.cross_funcmodel.CrossModalityNrmls.mixer>`
+        - \-
+      * - :py:obj:`single_st <step.functionality.cross_funcmodel.CrossModalityNrmls.single_st>`
+        - \-
+      * - :py:obj:`max_neighs <step.functionality.cross_funcmodel.CrossModalityNrmls.max_neighs>`
+        - \-
+      * - :py:obj:`edge_clip <step.functionality.cross_funcmodel.CrossModalityNrmls.edge_clip>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -111,7 +127,7 @@ Classes
         - Integrate the input data using the cross-function model.
       * - :py:obj:`generate_domains <step.functionality.cross_funcmodel.CrossModalityNrmls.generate_domains>`\ (adata, dataset, decoder_type, use_rep, split_rate, epochs, smooth_epochs, batch_size, beta, n_dec_layers, lr, tune_lr, n_glayers, dec_norm, key_added, use_st_decoder, graph_batch_size, kl_cutoff, logging, \*\*kwargs)
         - Generates domains for the given dataset using the specified parameters.
-      * - :py:obj:`deconv <step.functionality.cross_funcmodel.CrossModalityNrmls.deconv>`\ (adata, dataset, cell_type_key, domain_wise, domain_key, library_size, solver, rep_key, epochs, batch_size, lr, max_ct_per_spot, n_glayers, hard_anchors, sc_consist, alpha, use_raw, batch_used, logging, \*\*kwargs)
+      * - :py:obj:`deconv <step.functionality.cross_funcmodel.CrossModalityNrmls.deconv>`\ (adata, dataset, cell_type_key, st_sample_list, domain_wise, domain_key, library_size, solver, rep_key, epochs, batch_size, lr, max_ct_per_spot, n_glayers, hard_anchors, sc_consist, alpha, use_raw, batch_used, logging, \*\*kwargs)
         - Perform cell-type deconvolution on spatial transcriptomics data.
       * - :py:obj:`nnls_deconv <step.functionality.cross_funcmodel.CrossModalityNrmls.nnls_deconv>`\ (adata, dataset, cell_type_key, batch_used, n_jobs)
         - Perform cell-type deconvolution on spatial transcriptomics data using non-negative least squares (NNLS).
@@ -134,6 +150,28 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: need_anchor
+
+      
+
+   .. py:attribute:: mixer
+      :type: step.models.deconv.Mixer
+
+      
+
+   .. py:attribute:: single_st
+      :type: bool
+
+      
+
+   .. py:attribute:: max_neighs
+
+      
+
+   .. py:attribute:: edge_clip
+
+      
 
    .. py:method:: handle_ginput_tuple(input_tuple, ind=None, step=None)
 
@@ -244,7 +282,7 @@ Classes
       :type logging: bool
 
 
-   .. py:method:: deconv(adata: anndata.AnnData, dataset: step.utils.dataset.CrossDataset, cell_type_key: Optional[str] = None, domain_wise: bool = True, domain_key: str | None = 'domain', library_size: float = 100000.0, solver='attn', rep_key: Optional[str] = None, epochs: int = 1, batch_size: int | None = None, lr: float = 0.001, max_ct_per_spot: Optional[int] = None, n_glayers: int | None = None, hard_anchors: bool = False, sc_consist: bool = True, alpha: float | None = None, use_raw: bool | Literal[st] = 'st', batch_used: str | int | None = 0, logging=False, **kwargs)
+   .. py:method:: deconv(adata: anndata.AnnData, dataset: step.utils.dataset.CrossDataset, cell_type_key: Optional[str] = None, st_sample_list: Optional[list] = None, domain_wise: bool = True, domain_key: str | None = 'domain', library_size: float = 100000.0, solver='attn', rep_key: Optional[str] = None, epochs: int = 1, batch_size: int | None = None, lr: float = 0.001, max_ct_per_spot: Optional[int] = None, n_glayers: int | None = None, hard_anchors: bool = False, sc_consist: bool = True, alpha: float | None = None, use_raw: bool | Literal['st'] = 'st', batch_used: str | int | None = 0, logging=False, **kwargs)
 
       Perform cell-type deconvolution on spatial transcriptomics data.
 

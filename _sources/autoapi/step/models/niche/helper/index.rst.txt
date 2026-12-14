@@ -1,0 +1,42 @@
+
+step.models.niche.helper
+========================
+
+.. py:module:: step.models.niche.helper
+
+
+Overview
+--------
+
+
+.. list-table:: Function
+   :header-rows: 0
+   :widths: auto
+   :class: summarytable
+
+   * - :py:obj:`compute_kernel_block_wise <step.models.niche.helper.compute_kernel_block_wise>`\ (graphs, block_size)
+     - \-
+   * - :py:obj:`nystrom_spectral_clustering <step.models.niche.helper.nystrom_spectral_clustering>`\ (kernel_matrix, n_clusters, n_samples)
+     - Nyström approximation for spectral clustering
+   * - :py:obj:`min_max_scale <step.models.niche.helper.min_max_scale>`\ (X, min_val, max_val)
+     - \-
+
+
+
+
+Functions
+---------
+.. py:function:: compute_kernel_block_wise(graphs, block_size=5000)
+
+
+.. py:function:: nystrom_spectral_clustering(kernel_matrix, n_clusters, n_samples=5000)
+
+   Nyström approximation for spectral clustering
+
+
+.. py:function:: min_max_scale(X, min_val, max_val)
+
+
+
+
+

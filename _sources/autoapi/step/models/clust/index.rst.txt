@@ -49,6 +49,32 @@ Classes
       :type: int
 
 
+   .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`method <step.models.clust.ClusterGeneric.method>`
+        - \-
+      * - :py:obj:`seed <step.models.clust.ClusterGeneric.seed>`
+        - \-
+
+
+
+   .. rubric:: Members
+
+   .. py:attribute:: method
+      :value: "'kmeans'"
+
+      
+
+   .. py:attribute:: seed
+      :value: 'None'
+
+      
+
 
 
 Functions

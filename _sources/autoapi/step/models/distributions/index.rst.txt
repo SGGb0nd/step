@@ -74,6 +74,12 @@ Classes
         - \-
       * - :py:obj:`support <step.models.distributions.NegativeBinomial.support>`
         - \-
+      * - :py:obj:`mu <step.models.distributions.NegativeBinomial.mu>`
+        - \-
+      * - :py:obj:`theta <step.models.distributions.NegativeBinomial.theta>`
+        - \-
+      * - :py:obj:`scale <step.models.distributions.NegativeBinomial.scale>`
+        - \-
 
 
    .. list-table:: Methods
@@ -86,7 +92,7 @@ Classes
       * - :py:obj:`rsample <step.models.distributions.NegativeBinomial.rsample>`\ (sample_shape)
         - Sample from the distribution.
       * - :py:obj:`log_prob <step.models.distributions.NegativeBinomial.log_prob>`\ (value)
-        - Returns the log of the probability density/mass function evaluated at
+        - \-
       * - :py:obj:`pearson_residuals <step.models.distributions.NegativeBinomial.pearson_residuals>`\ (x)
         - Compute the Pearson residuals.
 
@@ -101,6 +107,21 @@ Classes
 
       
 
+   .. py:attribute:: mu
+      :value: 'None'
+
+      
+
+   .. py:attribute:: theta
+      :value: 'None'
+
+      
+
+   .. py:attribute:: scale
+      :value: 'None'
+
+      
+
    .. py:method:: sample(sample_shape: Optional[Union[torch.Size, Tuple]] = None) -> torch.Tensor
 
       Sample from the distribution.
@@ -112,12 +133,6 @@ Classes
 
 
    .. py:method:: log_prob(value: torch.Tensor) -> torch.Tensor
-
-      Returns the log of the probability density/mass function evaluated at
-      `value`.
-
-      :param value:
-      :type value: Tensor
 
 
    .. py:method:: pearson_residuals(x: torch.Tensor) -> torch.Tensor

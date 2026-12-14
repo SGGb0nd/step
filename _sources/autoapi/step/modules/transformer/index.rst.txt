@@ -14,13 +14,13 @@ Overview
    :class: summarytable
 
    * - :py:obj:`PreNorm <step.modules.transformer.PreNorm>`
-     - Base class for all neural network modules.
+     - \-
    * - :py:obj:`FeedForward <step.modules.transformer.FeedForward>`
-     - Base class for all neural network modules.
+     - \-
    * - :py:obj:`Attention <step.modules.transformer.Attention>`
-     - Base class for all neural network modules.
+     - \-
    * - :py:obj:`Transformer <step.modules.transformer.Transformer>`
-     - Base class for all neural network modules.
+     - \-
 
 
 .. list-table:: Function
@@ -44,41 +44,18 @@ Classes
 
    Bases: :py:obj:`torch.nn.Module`
 
-   Base class for all neural network modules.
-
-   Your models should also subclass this class.
-
-   Modules can also contain other Modules, allowing to nest them in
-   a tree structure. You can assign the submodules as regular attributes::
-
-       import torch.nn as nn
-       import torch.nn.functional as F
-
-       class Model(nn.Module):
-           def __init__(self):
-               super().__init__()
-               self.conv1 = nn.Conv2d(1, 20, 5)
-               self.conv2 = nn.Conv2d(20, 20, 5)
-
-           def forward(self, x):
-               x = F.relu(self.conv1(x))
-               return F.relu(self.conv2(x))
-
-   Submodules assigned in this way will be registered, and will have their
-   parameters converted too when you call :meth:`to`, etc.
-
-   .. note::
-       As per the example above, an ``__init__()`` call to the parent class
-       must be made before assignment on the child.
-
-   :ivar training: Boolean represents whether this module is in training or
-                   evaluation mode.
-   :vartype training: bool
-
-   Initializes internal Module state, shared by both nn.Module and ScriptModule.
-
 
    .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`norm <step.modules.transformer.PreNorm.norm>`
+        - \-
+      * - :py:obj:`fn <step.modules.transformer.PreNorm.fn>`
+        - \-
 
 
    .. list-table:: Methods
@@ -92,6 +69,14 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: norm
+
+      
+
+   .. py:attribute:: fn
+
+      
+
    .. py:method:: forward(x, **kwargs)
 
 
@@ -101,41 +86,16 @@ Classes
 
    Bases: :py:obj:`torch.nn.Module`
 
-   Base class for all neural network modules.
-
-   Your models should also subclass this class.
-
-   Modules can also contain other Modules, allowing to nest them in
-   a tree structure. You can assign the submodules as regular attributes::
-
-       import torch.nn as nn
-       import torch.nn.functional as F
-
-       class Model(nn.Module):
-           def __init__(self):
-               super().__init__()
-               self.conv1 = nn.Conv2d(1, 20, 5)
-               self.conv2 = nn.Conv2d(20, 20, 5)
-
-           def forward(self, x):
-               x = F.relu(self.conv1(x))
-               return F.relu(self.conv2(x))
-
-   Submodules assigned in this way will be registered, and will have their
-   parameters converted too when you call :meth:`to`, etc.
-
-   .. note::
-       As per the example above, an ``__init__()`` call to the parent class
-       must be made before assignment on the child.
-
-   :ivar training: Boolean represents whether this module is in training or
-                   evaluation mode.
-   :vartype training: bool
-
-   Initializes internal Module state, shared by both nn.Module and ScriptModule.
-
 
    .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`net <step.modules.transformer.FeedForward.net>`
+        - \-
 
 
    .. list-table:: Methods
@@ -149,6 +109,10 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: net
+
+      
+
    .. py:method:: forward(x)
 
 
@@ -158,41 +122,26 @@ Classes
 
    Bases: :py:obj:`torch.nn.Module`
 
-   Base class for all neural network modules.
-
-   Your models should also subclass this class.
-
-   Modules can also contain other Modules, allowing to nest them in
-   a tree structure. You can assign the submodules as regular attributes::
-
-       import torch.nn as nn
-       import torch.nn.functional as F
-
-       class Model(nn.Module):
-           def __init__(self):
-               super().__init__()
-               self.conv1 = nn.Conv2d(1, 20, 5)
-               self.conv2 = nn.Conv2d(20, 20, 5)
-
-           def forward(self, x):
-               x = F.relu(self.conv1(x))
-               return F.relu(self.conv2(x))
-
-   Submodules assigned in this way will be registered, and will have their
-   parameters converted too when you call :meth:`to`, etc.
-
-   .. note::
-       As per the example above, an ``__init__()`` call to the parent class
-       must be made before assignment on the child.
-
-   :ivar training: Boolean represents whether this module is in training or
-                   evaluation mode.
-   :vartype training: bool
-
-   Initializes internal Module state, shared by both nn.Module and ScriptModule.
-
 
    .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`heads <step.modules.transformer.Attention.heads>`
+        - \-
+      * - :py:obj:`scale <step.modules.transformer.Attention.scale>`
+        - \-
+      * - :py:obj:`attend <step.modules.transformer.Attention.attend>`
+        - \-
+      * - :py:obj:`dropout <step.modules.transformer.Attention.dropout>`
+        - \-
+      * - :py:obj:`to_qkv <step.modules.transformer.Attention.to_qkv>`
+        - \-
+      * - :py:obj:`to_out <step.modules.transformer.Attention.to_out>`
+        - \-
 
 
    .. list-table:: Methods
@@ -206,6 +155,32 @@ Classes
 
    .. rubric:: Members
 
+   .. py:attribute:: heads
+      :value: '8'
+
+      
+
+   .. py:attribute:: scale
+      :value: '0.125'
+
+      
+
+   .. py:attribute:: attend
+
+      
+
+   .. py:attribute:: dropout
+
+      
+
+   .. py:attribute:: to_qkv
+
+      
+
+   .. py:attribute:: to_out
+
+      
+
    .. py:method:: forward(x)
 
 
@@ -215,41 +190,16 @@ Classes
 
    Bases: :py:obj:`torch.nn.Module`
 
-   Base class for all neural network modules.
-
-   Your models should also subclass this class.
-
-   Modules can also contain other Modules, allowing to nest them in
-   a tree structure. You can assign the submodules as regular attributes::
-
-       import torch.nn as nn
-       import torch.nn.functional as F
-
-       class Model(nn.Module):
-           def __init__(self):
-               super().__init__()
-               self.conv1 = nn.Conv2d(1, 20, 5)
-               self.conv2 = nn.Conv2d(20, 20, 5)
-
-           def forward(self, x):
-               x = F.relu(self.conv1(x))
-               return F.relu(self.conv2(x))
-
-   Submodules assigned in this way will be registered, and will have their
-   parameters converted too when you call :meth:`to`, etc.
-
-   .. note::
-       As per the example above, an ``__init__()`` call to the parent class
-       must be made before assignment on the child.
-
-   :ivar training: Boolean represents whether this module is in training or
-                   evaluation mode.
-   :vartype training: bool
-
-   Initializes internal Module state, shared by both nn.Module and ScriptModule.
-
 
    .. rubric:: Overview
+
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`layers <step.modules.transformer.Transformer.layers>`
+        - \-
 
 
    .. list-table:: Methods
@@ -262,6 +212,10 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: layers
+
+      
 
    .. py:method:: forward(x)
 

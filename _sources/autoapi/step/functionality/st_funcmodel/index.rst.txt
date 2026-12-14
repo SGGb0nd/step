@@ -77,25 +77,41 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`max_neighs <step.functionality.st_funcmodel.stSmoother.max_neighs>`
+        - \-
+      * - :py:obj:`edge_clip <step.functionality.st_funcmodel.stSmoother.edge_clip>`
+        - \-
+      * - :py:obj:`loss <step.functionality.st_funcmodel.stSmoother.loss>`
+        - loss function for a single batch
+
 
    .. list-table:: Methods
       :header-rows: 0
       :widths: auto
       :class: summarytable
 
-      * - :py:obj:`from_spatial_graph <step.functionality.st_funcmodel.stSmoother.from_spatial_graph>`\ (adata, dataset, batch_size, num_iters, batch_key, sample_rate)
+      * - :py:obj:`make_gloaders <step.functionality.st_funcmodel.stSmoother.make_gloaders>`\ (batched_graph, sampling, batch_size, sample_rate, num_iters)
+        - \-
+      * - :py:obj:`from_spatial_graph <step.functionality.st_funcmodel.stSmoother.from_spatial_graph>`\ (adata, dataset, batch_size, num_iters, batch_key, sample_rate, sampling)
         - Convert spatial graph data into a dataloader for training.
       * - :py:obj:`loss_gbatch <step.functionality.st_funcmodel.stSmoother.loss_gbatch>`\ (g, x_gd, batch_rep, step, ind)
         - Compute the loss for a batch of graphs.
+      * - :py:obj:`loss_gblocks <step.functionality.st_funcmodel.stSmoother.loss_gblocks>`\ (blocks, x_inp, mask, batch_rep)
+        - \-
       * - :py:obj:`handle_input_tuple <step.functionality.st_funcmodel.stSmoother.handle_input_tuple>`\ (input_tuple, ind, rep)
         - Handles the input tuple and computes the loss.
       * - :py:obj:`handle_ginput_tuple <step.functionality.st_funcmodel.stSmoother.handle_ginput_tuple>`\ (input_tuple, dataset, ind, step)
         - Handles the input tuple for graph data and performs necessary operations.
       * - :py:obj:`embed <step.functionality.st_funcmodel.stSmoother.embed>`\ (dataset, tsfmr_out, as_numpy)
         - Embeds the given dataset using the model.
-      * - :py:obj:`gembed <step.functionality.st_funcmodel.stSmoother.gembed>`\ (dataset, tsfmr_out, as_numpy)
+      * - :py:obj:`gembed <step.functionality.st_funcmodel.stSmoother.gembed>`\ (dataset, tsfmr_out, batch_size, as_numpy)
         - Embeds the given dataset using the current model.
-      * - :py:obj:`run <step.functionality.st_funcmodel.stSmoother.run>`\ (adata, dataset, epochs, batch_size, graph_batch_size, smooth_epochs, n_samples, n_iterations, split_rate, sample_rate, beta, key_added, lr, tune_lr, kl_cutoff, e2e, contrast, kl_contrast, logging, reset)
+      * - :py:obj:`run <step.functionality.st_funcmodel.stSmoother.run>`\ (adata, dataset, domain_only, epochs, batch_size, graph_batch_size, smooth_epochs, n_samples, n_iterations, split_rate, sample_rate, sampling, beta, key_added, lr, tune_lr, kl_cutoff, e2e, contrast, kl_contrast, logging, reset, \*None, batch_inference, inference_batch_size)
         - Runs the training process for the model.
       * - :py:obj:`reset_model <step.functionality.st_funcmodel.stSmoother.reset_model>`\ ()
         - Reset the model parameters.
@@ -103,7 +119,28 @@ Classes
 
    .. rubric:: Members
 
-   .. py:method:: from_spatial_graph(adata: anndata.AnnData, dataset: step.utils.dataset.StDataset, batch_size: int = 1024, num_iters=1000, batch_key: Optional[str] = None, sample_rate: float = 1.0)
+   .. py:attribute:: max_neighs
+
+      
+
+   .. py:attribute:: edge_clip
+
+      
+
+   .. py:attribute:: loss
+
+      loss function for a single batch
+
+      :param x: gene expression matrix
+      :type x: torch.Tensor
+
+      :returns: a dictionary of loss values
+      :rtype: loss_dict (dict)
+
+   .. py:method:: make_gloaders(batched_graph, sampling: Literal['saint', 'fullneighbors'], batch_size: int, sample_rate: float | int, num_iters: int)
+
+
+   .. py:method:: from_spatial_graph(adata: anndata.AnnData, dataset: step.utils.dataset.StDataset, batch_size: int = 1024, num_iters=1000, batch_key: Optional[str] = None, sample_rate: float = 1.0, sampling: Literal['saint', 'fullneighbors'] = 'saint')
 
       Convert spatial graph data into a dataloader for training.
 
@@ -142,6 +179,9 @@ Classes
       :rtype: dict
 
 
+   .. py:method:: loss_gblocks(blocks, x_inp, mask, batch_rep)
+
+
    .. py:method:: handle_input_tuple(input_tuple, ind=None, rep=None)
 
       Handles the input tuple and computes the loss.
@@ -157,7 +197,7 @@ Classes
       :rtype: dict
 
 
-   .. py:method:: handle_ginput_tuple(input_tuple, dataset, ind, step=None)
+   .. py:method:: handle_ginput_tuple(input_tuple, dataset, ind=None, step=None)
 
       Handles the input tuple for graph data and performs necessary operations.
 
@@ -186,7 +226,7 @@ Classes
       :returns: The embeddings of the dataset.
 
 
-   .. py:method:: gembed(dataset: step.utils.dataset.StDataset, tsfmr_out=False, as_numpy=True)
+   .. py:method:: gembed(dataset: step.utils.dataset.StDataset, tsfmr_out=False, batch_size: None | int = None, as_numpy=True)
 
       Embeds the given dataset using the current model.
 
@@ -200,7 +240,7 @@ Classes
       :returns: The embeddings of the dataset.
 
 
-   .. py:method:: run(adata, dataset: step.utils.dataset.StDataset, epochs=1, batch_size=1024, graph_batch_size=1, smooth_epochs=1, n_samples=1024, n_iterations=2000, split_rate=0.0, sample_rate=1.0, beta=0.001, key_added='X_smoothed', lr=0.001, tune_lr=1e-05, kl_cutoff=None, e2e=True, contrast=True, kl_contrast=False, logging=False, reset=False)
+   .. py:method:: run(adata, dataset: step.utils.dataset.StDataset, domain_only=False, epochs=1, batch_size=1024, graph_batch_size=1, smooth_epochs=1, n_samples=1024, n_iterations=2000, split_rate=0.0, sample_rate=1.0, sampling: Literal['saint', 'fullneighbors'] = 'saint', beta=0.001, key_added='X_smoothed', lr=0.001, tune_lr=1e-05, kl_cutoff=None, e2e=True, contrast=True, kl_contrast=False, logging=False, reset=False, *, batch_inference=False, inference_batch_size=128)
 
       Runs the training process for the model.
 

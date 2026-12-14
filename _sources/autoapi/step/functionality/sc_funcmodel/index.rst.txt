@@ -98,6 +98,14 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`model <step.functionality.sc_funcmodel.scMultiBatchNrmls.model>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -129,6 +137,11 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: model
+      :type: step.models.extension.NrmlsBC
+
+      
 
    .. py:method:: loss(x, batch_rep, class_label=None)
 
@@ -266,7 +279,7 @@ Classes
       :type beta: float
 
 
-   .. py:method:: clsf(adata, use_rep, out: Literal[hard, soft] = 'soft', key_added='pred_celltype', as_numpy=True)
+   .. py:method:: clsf(adata, use_rep, out: Literal['hard', 'soft'] = 'soft', key_added='pred_celltype', as_numpy=True)
 
       Perform cell type classification on the input data.
 

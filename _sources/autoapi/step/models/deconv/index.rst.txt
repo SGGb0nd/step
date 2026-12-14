@@ -92,6 +92,28 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`top_n <step.models.deconv.TopNAttention.top_n>`
+        - \-
+      * - :py:obj:`num_heads <step.models.deconv.TopNAttention.num_heads>`
+        - \-
+      * - :py:obj:`embed_dim <step.models.deconv.TopNAttention.embed_dim>`
+        - \-
+      * - :py:obj:`q <step.models.deconv.TopNAttention.q>`
+        - \-
+      * - :py:obj:`kv <step.models.deconv.TopNAttention.kv>`
+        - \-
+      * - :py:obj:`out <step.models.deconv.TopNAttention.out>`
+        - \-
+      * - :py:obj:`act <step.models.deconv.TopNAttention.act>`
+        - \-
+      * - :py:obj:`T <step.models.deconv.TopNAttention.T>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -103,6 +125,39 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: top_n
+
+      
+
+   .. py:attribute:: num_heads
+
+      
+
+   .. py:attribute:: embed_dim
+
+      
+
+   .. py:attribute:: q
+
+      
+
+   .. py:attribute:: kv
+
+      
+
+   .. py:attribute:: out
+
+      
+
+   .. py:attribute:: act
+
+      
+
+   .. py:attribute:: T
+      :value: '1'
+
+      
 
    .. py:method:: forward(q, k, v)
 
@@ -246,6 +301,36 @@ Classes
 
    .. rubric:: Overview
 
+   .. list-table:: Attributes
+      :header-rows: 0
+      :widths: auto
+      :class: summarytable
+
+      * - :py:obj:`ct_per_spot <step.models.deconv.Mixer.ct_per_spot>`
+        - \-
+      * - :py:obj:`n_celltypes <step.models.deconv.Mixer.n_celltypes>`
+        - \-
+      * - :py:obj:`hard_anchors <step.models.deconv.Mixer.hard_anchors>`
+        - \-
+      * - :py:obj:`decoder_layer <step.models.deconv.Mixer.decoder_layer>`
+        - \-
+      * - :py:obj:`solver <step.models.deconv.Mixer.solver>`
+        - \-
+      * - :py:obj:`sc_consist <step.models.deconv.Mixer.sc_consist>`
+        - \-
+      * - :py:obj:`st_scale <step.models.deconv.Mixer.st_scale>`
+        - \-
+      * - :py:obj:`ct_scale <step.models.deconv.Mixer.ct_scale>`
+        - \-
+      * - :py:obj:`domain_wise <step.models.deconv.Mixer.domain_wise>`
+        - \-
+      * - :py:obj:`hyperparams <step.models.deconv.Mixer.hyperparams>`
+        - \-
+      * - :py:obj:`T <step.models.deconv.Mixer.T>`
+        - \-
+      * - :py:obj:`args <step.models.deconv.Mixer.args>`
+        - \-
+
 
    .. list-table:: Methods
       :header-rows: 0
@@ -275,6 +360,58 @@ Classes
 
 
    .. rubric:: Members
+
+   .. py:attribute:: ct_per_spot
+      :value: '8'
+
+      
+
+   .. py:attribute:: n_celltypes
+
+      
+
+   .. py:attribute:: hard_anchors
+      :value: 'False'
+
+      
+
+   .. py:attribute:: decoder_layer
+
+      
+
+   .. py:attribute:: solver
+      :value: "'attn'"
+
+      
+
+   .. py:attribute:: sc_consist
+
+      
+
+   .. py:attribute:: st_scale
+
+      
+
+   .. py:attribute:: ct_scale
+
+      
+
+   .. py:attribute:: domain_wise
+      :value: 'True'
+
+      
+
+   .. py:attribute:: hyperparams
+
+      
+
+   .. py:attribute:: T
+
+      
+
+   .. py:attribute:: args
+
+      
 
    .. py:method:: forward(h, g=None)
 
